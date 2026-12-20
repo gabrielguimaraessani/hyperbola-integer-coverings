@@ -3,11 +3,11 @@
 **Author:** Gabriel Magalhães Nunes Guimarães · ORCID [0000-0001-6289-2233](https://orcid.org/0000-0001-6289-2233)  
 **License:** CC-BY-4.0  
 **Repository:** https://github.com/gabrielguimaraessani/hyperbola-integer-coverings  
-**Status:** prepared for deposit, not yet published.
+**Status:** published on Zenodo (DOI: 10.5281/zenodo.25437004, https://zenodo.org/records/25437004).
 
 Separation, under the same denominator cap, between the minimum number of tangents violating a Legendre filter with a fixed origin at the vertex (order V^(3/2)) and with a moving origin at the minimum of each range (zero), both constructions using O_W(V^2) ranges.
 
-The manuscript (English version) is in [manuscrito/main.pdf](manuscrito/main.pdf). The supplement and code will also be deposited on Zenodo: [DOI-ZENODO].
+The manuscript (English version) is in [manuscrito/main.pdf](manuscrito/main.pdf). The supplement and code are also deposited on Zenodo: [10.5281/zenodo.25437004](https://zenodo.org/records/25437004).
 
 ## Contents
 

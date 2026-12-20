@@ -9,12 +9,15 @@ authors:
     orcid: "https://orcid.org/0000-0001-6289-2233"
 license: CC-BY-4.0
 repository-code: "https://github.com/gabrielguimaraessani/hyperbola-integer-coverings"
-# doi: [DOI-ZENODO]
+doi: "10.5281/zenodo.25437004"
+url: "https://zenodo.org/records/25437004"
 preferred-citation:
-  type: unpublished
+  type: generic
   title: "Integer Coverings of the Hyperbola with Fixed and Moving Origins"
   authors:
     - family-names: "Guimarães"
       given-names: "Gabriel Magalhães Nunes"
       orcid: "https://orcid.org/0000-0001-6289-2233"
   year: 2026
+  doi: "10.5281/zenodo.25437004"
+  url: "https://zenodo.org/records/25437004"
