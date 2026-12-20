@@ -1,0 +1,6 @@
+fonte 200 | z=205797407, única no teto 4512 é 4/5, primeiro par W=5 é 38987/48734
+fonte 200 | z=205797407, única no teto 4512 é 4/5, primeiro par W=35 é 39103/48879
+M9 | W=5, lado=inferior, ambos os sinais, pares de base distintos, teto e faixas conferidos
+M9 | W=5, lado=superior, ambos os sinais, pares de base distintos, teto e faixas conferidos
+M9 | W=35, lado=inferior, ambos os sinais, pares de base distintos, teto e faixas conferidos
+M9 | W=35, lado=superior, ambos os sinais, pares de base distintos, teto e faixas conferidos

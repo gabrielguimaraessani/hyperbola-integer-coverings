@@ -1,0 +1,95 @@
+{
+  "referencia": {
+    "fonte": "fonte 57, fonte 79, fonte 199 e fonte 201 | inventário interno M7",
+    "N": 52940715996878791,
+    "p": 212064011,
+    "q": 249644981,
+    "lo": 162697136,
+    "hi": 230088496,
+    "L": 33,
+    "T": 4512
+  },
+  "reversao": {
+    "fonte": "fonte 316, §6 | inventário interno B6",
+    "N": 52700729428938169,
+    "L": [
+      129,
+      513
+    ]
+  },
+  "largura_fixa": {
+    "fonte": "fonte 21, p. 1 | inventário interno R4",
+    "N": 196529268529349075393909530914671623399,
+    "w": 64,
+    "tamanho": 1000000000000
+  },
+  "inversoes": {
+    "fonte": "fonte 73, p. 4 e fonte 316, §3 | inventário interno B3",
+    "casos": [
+      [
+        713,
+        2,
+        1,
+        2
+      ],
+      [
+        28321,
+        9,
+        2,
+        1
+      ]
+    ]
+  },
+  "painel_58": {
+    "fonte": "fonte 232 e fonte 236 para L=9, fonte 237 e fonte 316 para L=33",
+    "N": 199887798178694803,
+    "bits": 58,
+    "R": 2,
+    "lo": 447088133,
+    "hi": 632278100,
+    "celula_alpha": "1/1..2/1",
+    "W": 1,
+    "lado": "superior",
+    "sentido": "crescente",
+    "origem": "vertice",
+    "fim": "ate a ultima posicao inclusiva, sem parada no fator",
+    "candidatos": "convergentes ordinarios de z^2/N, ultimo quociente > 1 salvo inteiro",
+    "nivel_inicial": 1,
+    "igualdade": "terminal separado",
+    "desempate": "maior ponta direita recortada, depois menor v e maior u",
+    "passo": "mdc(modulo,2(v+uN))",
+    "camada": "primeira >= 2 sqrt(uvN) congruente a v+uN modulo passo",
+    "escala_eta": "todos os blocos, cursor de entrada, h=2(L-1), eta^3=(vz)^3 h/N^2",
+    "execucoes": [
+      {
+        "L": 9,
+        "h": 16,
+        "T": 12575,
+        "modulo": 2
+      },
+      {
+        "L": 33,
+        "h": 64,
+        "T": 6289,
+        "modulo": 2
+      },
+      {
+        "L": 33,
+        "h": 64,
+        "T": 6289,
+        "modulo": 24
+      }
+    ]
+  },
+  "relato_58": {
+    "fonte": "fonte 184, fonte 307 e fonte 316, sem traçado original",
+    "soma_subtotais": 16875,
+    "total_declarado": 16878,
+    "percentual_par": "83.95",
+    "captura_par": "83.9",
+    "captura_impar": "16.1",
+    "N": null,
+    "L": null,
+    "regra_agregacao": null
+  }
+}

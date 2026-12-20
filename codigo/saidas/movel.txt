@@ -1,0 +1,18 @@
+fonte 72 | extremos por frações=320, oráculo=160, bordas adicionais w=0,1,2 e tetos 1,2,5 conferidos
+fonte 57 e fonte 79 | W=1, mínimo=3603, extensões inviáveis=3602, uma borda final, fatores por MDC=[212064011, 249644981]
+fonte 57 e fonte 79 | W=35, mínimo=8608, extensões inviáveis=8607, uma borda final, fatores por MDC=[212064011, 249644981]
+fonte 63 | dez blocos, S=460177060, K=31, x=52641482261707153, MDC=1
+fonte 67 | bordas preservadas, W=1, consultas viáveis=4566
+fonte 67 | bordas preservadas, W=35, consultas viáveis=8210
+fonte 62 | N=229798794232543, lado=inferior, L=128, w=4771, faixas=931, K máximo=78
+fonte 62 | N=229798794232543, lado=superior, L=128, w=4771, faixas=1316, K máximo=39
+fonte 62 | N=52940715996878791, lado=inferior, L=33, w=4713, faixas=14297, K máximo=21
+fonte 62 | N=52940715996878791, lado=superior, L=33, w=4713, faixas=20218, K máximo=11
+fonte 62 | N=58828287580831903, lado=inferior, L=256, w=19138, faixas=3712, K máximo=164
+fonte 62 | N=58828287580831903, lado=superior, L=256, w=19138, faixas=5250, K máximo=82
+fonte 62 | N=15060037367601562331, lado=inferior, L=1024, w=121756, faixas=9336, K máximo=661
+fonte 62 | N=15060037367601562331, lado=superior, L=1024, w=121756, faixas=13203, K máximo=333
+fonte 62 | N=3855369514686651302203, lado=inferior, L=2048, w=487186, faixas=37330, K máximo=1343
+fonte 62 | N=3855369514686651302203, lado=superior, L=2048, w=487186, faixas=52792, K máximo=673
+fonte 62 | N=986974594952054003728453, lado=inferior, L=8192, w=3094198, faixas=94041, K máximo=5404
+fonte 62 | N=986974594952054003728453, lado=superior, L=8192, w=3094198, faixas=132994, K máximo=2719

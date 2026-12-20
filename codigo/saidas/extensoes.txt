@@ -1,0 +1,2 @@
+M7 | W=1, faixas=3603, extensões excluídas=3602, denominadores=16252224, testes de quadrática=57385
+M7 | W=35, faixas=8608, extensões excluídas=8607, denominadores=38834784, testes de quadrática=39774

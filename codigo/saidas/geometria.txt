@@ -1,0 +1,14 @@
+fonte 23 e fonte 43 | N=77, teto perde 43, piso preserva 43, platô contém 11
+fonte 43 | semiprimos=88, faixas=76197, omissões teto/piso/mínimo=47549/37793/0
+fonte 45 | cursores=1652, divisores adiante=88, divergências=0
+fonte 44 | blocos=3444, com fator=128, omissões hipotéticas teto/piso/mínimo=[57, 57, 0], retiradas=113267 de 126187663
+fonte 21 | cobertos, descobertos, platôs na lacuna=(29765618683, 970234381317, 970234310048)
+fonte 316 | N=713, L=2, mínimos inferior/superior=1/2, sem teto
+fonte 316 | N=28321, L=9, mínimos inferior/superior=2/1, sem teto
+fonte 51 | N=3308799957117667, malha superior=23826462, descobertos=0
+fonte 51 | N=52940715996878791, malha superior=95305775, descobertos=0
+fonte 316 | N=52700729428938169, L=129, crescente, pares estritos=1509/1792, terminais=0, percentual arredondado=84,2%
+fonte 316 | N=52700729428938169, L=129, decrescente, pares estritos=309/1808, terminais=0, percentual arredondado=17,1%
+fonte 316 | N=52700729428938169, L=513, crescente, pares estritos=604/714, terminais=0, percentual arredondado=84,6%
+fonte 316 | N=52700729428938169, L=513, decrescente, pares estritos=133/724, terminais=0, percentual arredondado=18,4%
+fonte 236 | controle L=9, blocos=17223, níveis pares=14431

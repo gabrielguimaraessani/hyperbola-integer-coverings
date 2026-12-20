@@ -1,0 +1,984 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=27mm,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage[labelsep=period,font=small,labelfont=bf]{caption}
+\usepackage{xcolor}
+\definecolor{azul}{RGB}{18,63,94}
+\usepackage[colorlinks=true,allcolors=azul,pdfencoding=auto]{hyperref}
+\hypersetup{pdftitle={Integer Coverings of the Hyperbola with Fixed and Moving Origins},
+ pdfauthor={Gabriel Magalhães Nunes Guimarães}}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape Integer Coverings of the Hyperbola}
+\fancyhead[R]{\small Gabriel M. N. Guimarães}
+\fancyfoot[C]{\thepage}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\mdc}{\gcd}
+\newcommand{\ordem}{\operatorname{ord}}
+\newcommand{\finito}{\textsc{Finite verification}}
+\newcommand{\teto}{T_0}
+\title{\bfseries Integer Coverings of the Hyperbola\\with Fixed and Moving Origins}
+\author{Gabriel Magalh\~aes Nunes Guimar\~aes\\[0.3em]
+{\small ORCID: \href{https://orcid.org/0000-0001-6289-2233}{0000-0001-6289-2233} \quad\textbar\quad License: \href{https://creativecommons.org/licenses/by/4.0/}{CC-BY-4.0}}}
+\date{December 16, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study how the choice of the starting layer of \(bz+aN/z\) affects the
+covering of all integers in \([X/\sqrt2,X]\) under a Legendre filter. Let \(N\)
+be a positive odd non-square integer, \(X=\sqrt N\),
+\(2\le h=2(L-1)\le X/4\) with \(L\) an integer, and \(V=(X/h)^{1/3}\). For
+coprime positive integers \(a,b\), the filter requires \(\chi_\ell(Nab)=-1\) at
+every prime dividing a fixed squarefree modulus \(W>1\) coprime to \(6N\).
+Under the same denominator cap
+\(b\le T_0=\lceil 2(2N)^{1/4}/\sqrt h\rceil+2\), we obtain the following
+separation as \(V\to\infty\). With a fixed origin at the vertex, the minimum
+number of tangents violating the filter is \(\Theta_W(V^{3/2})\). With a moving
+origin at the minimum of each range, it is zero. Both constructions use
+\(O_W(V^2)\) ranges. The separation persists under a common rule for the last
+layer. We prove on the integer grid the lower bound of order \(V^2\), which can
+also be deduced from a measure-theoretic result of Ward and Maestro. Finite
+certificates compare the two boundary rules.
+\end{abstract}
+
+\section{Introduction}
+
+If \(z\) divides \(N\), then \(bz+aN/z\) is an integer. Near the point
+\(\sqrt{aN/b}\) the function varies slowly. This observation allows testing a
+list of heights instead of a list of candidate divisors. Lehman's dissection
+\cite{R01} and the methods of Hittmeir and Harvey \cite{R02,R03,R04,R06}
+provide the arithmetic context. Here the question is geometric: we require a
+covering justification for every integer, even when it is known in advance to
+be composite or not to divide \(N\).
+
+The central contribution is the separation between Theorems~\ref{th:movel}
+and~\ref{th:fixa}. In the lower sector of ratio \(2\), under the filter and cap
+\(\teto\) of the abstract, the minimum number of exceptions for a fixed origin
+is \(\Theta_W(V^{3/2})\) as \(V\to\infty\). For certain fractions of small
+denominator, only the tangent itself covers the integer closest to its center,
+and the filter excludes it. By moving the origin, it suffices to control the
+\emph{variation} of the height over the range. We can swap the tangent and
+subdivide the range, covering the entire grid without exceptions in
+\(O_W(V^2)\) ranges.
+
+The lower bound on the number of ranges also follows from a measure-theoretic
+result of Ward and Maestro \cite{E01}. Section~\ref{sec:malhas} gives the
+passage to the grid as well as an independent discrete proof.
+
+\subsection{Conventions and quantifiers}
+
+Let \(X=\sqrt N\), where \(N\) is a positive odd non-square integer, fix
+\(R>1\), and set
+\[
+ I_-(R)=[\ceil{X/\sqrt R},\floor X]\cap\Z,\qquad
+ I_+(R)=[\ceil X,\floor{\sqrt R\,X}]\cap\Z.
+\]
+We omit \(R\) when \(R=2\). Every integer range includes both endpoints. The
+width of \([A,B]\cap\Z\) is \(w=B-A\), and its cardinality is \(w+1\). We fix
+\[
+ L\in\Z,\quad 2\le h=2(L-1)\le X/4,\qquad
+ H_0=2(L+1),\qquad V=(X/h)^{1/3},\quad V_0=(X/H_0)^{1/3}.
+\]
+We have \(H_0=h+4>h\ge L\ge2\) and \(V>V_0\). Since \(H_0\le3L\) and
+\(1<V/V_0=(H_0/h)^{1/3}\le\sqrt[3]{3}\), the quantities \(h,L,H_0\) have the
+same order, as do \(V,V_0\). All estimates are uniform in \(h\) for
+sufficiently large \(N\). Whenever \(V\to\infty\) is required, this is stated
+explicitly.
+
+A \emph{tangent} is a pair of positive integers \((a,b)\) with
+\(\mdc(a,b)=1\). Its denominator is \(b\). The height
+\(H_{a,b}(z)=bz+aN/z\) is the value of the linear form \(bx+ay\) on the
+hyperbola. At the vertex \(c=\sqrt{aN/b}\) the level line is tangent to the
+hyperbola. Setting \(\alpha=z^2/N\), we have
+\begin{equation}\label{eq:altura}
+ D_{a,b}(z):=H_{a,b}(z)-2\sqrt{abN}
+ =\frac{b(z-c)^2}{z}
+ =\frac{N}{z}\frac{(b\alpha-a)^2}
+ {(\sqrt{b\alpha}+\sqrt a)^2}.
+\end{equation}
+Both expressions follow by completing the square and rationalizing the
+difference of square roots. If \(z\mid N\), both factors are odd, so
+\(H_{a,b}(z)\equiv a+b\pmod 2\).
+
+\begin{definition}[The two origins]\label{def:modelos}
+Write \(\lceil y\rceil_{a+b}\) for the smallest integer of parity \(a+b\) that
+is greater than or equal to \(y\).
+\begin{itemize}
+\item With a \emph{fixed origin}, or \emph{at the vertex}, set
+\(S_0=\lceil 2\sqrt{abN}\rceil_{a+b}\). The block is the sublevel set
+\(H_{a,b}(z)\le S_0+h\), restricted to the domain. It uses the layers
+\(S_0+2r\), \(0\le r<L\).
+\item With a \emph{moving origin}, for a nonempty range \(I\), set
+\(m=\min_I H_{a,b}\), \(M_H=\max_I H_{a,b}\), \(S=\lceil m\rceil_{a+b}\), and
+\[
+ K=\max\{0,1+\floor{(M_H-S)/2}\}.
+\]
+A query is feasible if \(K\le L\). It includes all layers \(S+2r\),
+\(0\le r<K\), even those not attained by any integer in \(I\).
+\end{itemize}
+\end{definition}
+
+\paragraph{What is the last permitted height?}
+In both cases, \(m,M_H\) are extrema over \emph{integers}. To cover the whole
+range, the rules above require, respectively,
+\[
+ \text{fixed:}\quad M_H\le S_0+h,\qquad
+ \text{moving:}\quad M_H<S+2L=S+h+2 .
+\]
+In the fixed rule, the maximum height may reach the last permitted layer. In
+the moving rule, one counts the levels in \([m,M_H]\), so the height must stay
+strictly below the first excess layer. To isolate the choice of origin, we also
+use the \emph{closed moving} rule, with \(M_H\le S+h\). When \(S=S_0\), the
+only discrepancy is the open interval \(S+h<M_H<S+h+2\). For example, for
+\(N=617\), \(L=2\), \(I=[25,35]\cap\Z\), and \(1/1\), we have \(m=1242/25\),
+\(S_0=S=50\), and \(M_H=1842/35\in(52,54)\). Only the original moving rule
+accepts this tangent; the two counted layers are \(50\) and \(52\).
+
+The geometric cost is the number of ranges together with their tangents. A
+range with empty image (\(K=0\)) counts once, even though it requires no
+modular evaluation. Intervals may overlap; trimming them preserves feasibility,
+so a partition suffices. Every vertex block is feasible with a moving origin,
+since \(S\ge S_0\) and \(M_H\le S_0+h\). The converse can fail.
+
+Let \(W\) be a fixed squarefree integer coprime to \(N\), all of whose prime
+factors \(\ell\mid W\) satisfy \(\ell\ge5\). An \emph{admissible} tangent
+satisfies
+\begin{equation}\label{eq:filtro}
+ \chi_\ell(Nab)=-1\qquad(\ell\mid W),
+\end{equation}
+where \(\chi_\ell\) is the Legendre symbol, taking the value zero on multiples
+of \(\ell\). A violation is called an \emph{exception}. For \(W=1\) the
+condition is vacuous. At the vertex, each pair defines a unique interval, so we
+count distinct exceptional tangents and may suppress repetitions.
+
+\subsection{Central result and main statements}
+
+In \(I_-\), for fixed \(W>1\) and \(V\to\infty\), compare the two origins under
+the same cap \(\teto\asymp V^{3/2}\) defined below. Theorems~\ref{th:movel}
+and~\ref{th:fixa} together yield
+\[
+\begin{array}{c|cc}
+ & \text{vertex} & \text{range minimum}\\ \hline
+ \text{minimum exceptions} & \Theta_W(V^{3/2}) & 0\\
+ \text{ranges in construction} & O_W(V^2) & O_W(V^2)
+\end{array}
+\]
+At the vertex, the construction in the second row achieves the order of
+exceptions without claiming to minimize their exact count. The moving-origin
+column also holds under the closed moving rule (§5.2).
+
+\begin{theorem}[Moving origin]\label{th:movel}
+In each of \(I_-,I_+\), the minimum without filter and without denominator cap
+is
+\[
+ \Theta(V^2)=\Theta(N^{1/3}L^{-2/3}).
+\]
+The same order, with constants possibly depending on \(W\), holds when
+requiring \eqref{eq:filtro} in all queries and
+\[
+ b\le \teto=\ceil{2(2N)^{1/4}/\sqrt h}+2.
+\]
+\end{theorem}
+
+\begin{theorem}[Fixed origin]\label{th:fixa}
+For fixed \(R>1\), the unrestricted vertex minimum in \(I_+(R)\) is
+\(\Theta_R(V^2)\). To achieve this \emph{asymptotic order}, choose at the first
+uncovered integer \(z\) the tangent giving the largest right endpoint among the
+positive ordinary convergents of \(z^2/N\) that cover \(z\) and have
+denominator at most \(T_R=\ceil{2(RN)^{1/4}/\sqrt h}+2\). There are
+\(O_R(\log N)\) candidates per step. This selector may use more blocks than the
+exact minimum under the same cap.
+
+In \(I_-\), for \(W>1\) and \(V\to\infty\), under the cap \(\teto\), the
+minimum number of exceptions at the vertex is \(\Theta_W(V^{3/2})\). There
+exists a covering with \(O_W(V^2)\) blocks and \(O_W(V^{3/2})\) exceptions.
+For a certain constant \(D_W\), under the enlarged cap \(D_W V^3\) there is a
+covering of \(O_W(V^2)\) blocks with no exceptions. Near a fixed excluded
+rational anchor in the interior of the range, this larger scale may be
+necessary.
+\end{theorem}
+
+In both constructions, \(B=O_W(V^2)=O_W(N^{1/3}L^{-2/3})\) ranges suffice and
+this order is optimal. When materializing the \(B\) queries and a dense
+polynomial of degree \(L\), we balance the writes at \(L\asymp N^{1/5}\)
+(Corollary~\ref{cor:custo}).
+
+\section{Oscillation, integer extrema, and complete oracle}\label{sec:oraculo}
+
+The discrete minimum is obtained by comparing the endpoints and whichever of
+\(\floor c,\floor c+1\) belong to the range, since the derivative changes sign
+only at \(c\). The maximum lies at an endpoint. Comparisons are carried out
+between the fractions \((bz^2+aN)/z\). For a fixed block, write \(U=S_0+h\) and
+\(r=\floor{\sqrt{U^2-4abN}}\). The integer endpoints are
+\begin{equation}\label{eq:bordas}
+ \ceil{\frac{U-r}{2b}},\qquad \floor{\frac{U+r}{2b}}.
+\end{equation}
+Indeed, \(H(z)\le U\) is equivalent to \((2bz-U)^2\le U^2-4abN\), including
+equality cases.
+
+\begin{lemma}[Two necessary constraints]\label{lem:meio}
+If \(w=B-A>0\), \(M=\floor{(A+B)/2}\), and \(K\le L\), then
+\begin{equation}\label{eq:necessarias}
+ b(M-A)(B-M)<H_0 M,\qquad w\,|bAB-aN|<H_0 AB .
+\end{equation}
+Moreover, \(\osc_I H:=M_H-m\le h\) is sufficient for \(K\le L\).
+\end{lemma}
+\begin{proof}
+If \(m\) is already an integer of parity \(a+b\), then \(S=m\). In general,
+\(0\le S-m<2\). The maximum \(M_H\) belongs to the counting interval. Equality
+\(M_H=S+2L\) would add the layer of index \(L\). Therefore \(K\le L\) is
+equivalent to \(M_H<S+2L\), even when \(M_H<S\) and \(K=0\). It follows that
+\(M_H-m<2L+2=H_0\). For sufficiency, \(L+1\) layers would have their extreme
+layers separated by \(2L>h\). Set \(\epsilon=b-aN/(AB)\). Then
+\(H(B)-H(A)=w\epsilon\), which yields the second inequality. For
+\(A\le x\le B\), subtracting heights gives
+\begin{align}
+ H(B)-H(x)&=\frac{b(x-A)(B-x)+\epsilon A(B-x)}{x}
+                      &&(\epsilon\ge0),\label{eq:mais}\\
+ H(A)-H(x)&=\frac{b(x-A)(B-x)-\epsilon B(x-A)}{x}
+                      &&(\epsilon<0).\label{eq:menos}
+\end{align}
+In both cases we use the larger endpoint, and the term containing \(\epsilon\)
+is non-negative. Taking \(x=M\) gives the first inequality.
+\end{proof}
+
+\begin{proposition}[Oracle and maximal extension]\label{prop:oraculo}
+Fix an integer cap \(T\ge1\) and the filter \eqref{eq:filtro}. Feasibility of a
+range can be decided by a finite enumeration. Extending each range to the last
+feasible integer in the direction of traversal minimizes the number of moving
+queries.
+\end{proposition}
+\begin{proof}
+For \(w>0\), set \(P=(M-A)(B-M)\). If \(P>0\), take
+\(b\le\min(T,\floor{(H_0M-1)/P})\). For \(w=1\), we have \(P=0\) and must loop
+over \emph{all} \(1\le b\le T\). In both cases, with
+\(E=\floor{(H_0AB-1)/w}\), loop over
+\begin{equation}\label{eq:enum}
+ \max\left(1,\ceil{\frac{bAB-E}{N}}\right)
+ \le a\le \floor{\frac{bAB+E}{N}} .
+\end{equation}
+Test primitivity, the filter, and the exact value of \(K\). The two \(-1\)
+terms come from strict inequalities between integers. By Lemma~\ref{lem:meio},
+no solution is missed. For \(w=0\), \(K\le1\) and \(b=1\) suffices: choose
+\(a=1\) if \(W=1\); otherwise, for each \(\ell\mid W\) choose \(a\) with
+\(\chi_\ell(Na)=-1\) and combine the residue classes via the Chinese Remainder
+Theorem \cite{R46}. Any positive representative suffices.
+
+Shrinking a range can only shrink its set of layers. At the remaining endpoint,
+pick an interval from an optimal covering containing it and trim it to the
+uncovered remainder. The maximal extension covers this trimmed interval. The
+other intervals, likewise trimmed, cover the rest. Induction on the number of
+points proves the claim in both directions. Moving upward leaves the suffix
+starting one integer after the chosen endpoint; moving downward leaves the
+prefix ending one integer before the other endpoint. An empty remainder closes
+the induction. The exchange uses the full family of permitted tangents; it does
+not guarantee the minimum for a selection rule that depends on the cursor.
+\end{proof}
+
+\paragraph{Alternative decision from the top.}
+Let \(U\) be the smallest integer of the prescribed parity \emph{strictly}
+greater than \(M_H\). Read from the top down, the layers start at \(U-2\) if
+any exist. The layer in position \(L+1\) would be \(U-H_0\). Thus \(K\le L\) is
+equivalent to \(m>U-H_0\). To check this inequality, test whether
+\[
+ bz^2-(U-H_0)z+aN>0
+\]
+throughout the range. Since the quadratic is convex, it suffices to test
+\(\floor{(U-H_0)/(2b)}\) and its successor, projected onto \([A,B]\). Equality
+fails the test. This test avoids computing the square root for the vertex of
+\(H\) and also works when \(K=0\).
+
+\section{The order without denominator cap}\label{sec:malhas}
+
+\subsection{The lower bound on both grids}
+
+\begin{proposition}[Wide ranges]\label{prop:inferior}
+Any moving covering of \(I_-(R)\) or \(I_+(R)\), even without a denominator cap
+and with repeated tangents, requires \(\Omega_R(V^2)\) queries.
+\end{proposition}
+\begin{proof}
+Trim each range to the chosen side, discarding empty intersections. Set
+\(\kappa=1-1/\sqrt R\). The number of points on the lower side is
+\(\kappa X+O(1)\), and on the upper side it is
+\((\sqrt R-1)X+O(1)\ge\kappa X-O(1)\). For two consecutive integers \emph{on
+the same side}, \(\alpha_{z+1}-\alpha_z=(2z+1)/N\). Since \(z\) and \(z+1\)
+belong to the sector, this difference lies in
+\[
+ \left[\frac2{\sqrt R X},\frac2X\right]\quad(I_-),\qquad
+ \left[\frac2X,\frac{2\sqrt R}{X}\right]\quad(I_+).
+\]
+The last position enters via its difference with the penultimate one. If there
+is only one point, no difference is needed.
+
+For \(0<\delta\le1\), mark an integer whenever \(|b\alpha_z-a|\le\delta/V_0\)
+for some \(1\le b\le V_0\) and \(a\in\Z\). Note that \(X\ge8\) and
+\(H_0\le X/4+4\le X\), so \(V_0\ge1\). For each \(b\), the numerators lie in
+\([b/R-1,bR+1]\), at most \((R+3)b\) integers. The neighborhood of \(a/b\) has
+length \(2\delta/(bV_0)\) in \(\alpha\). If it contains \(n\ge1\) points, there
+are \(n-1\) gaps between them. Hence
+\begin{equation}\label{eq:soma}
+ \#\{\text{marked}\}\le (R+3)\sum_{b\le V_0}
+ b\left(1+\frac{\sqrt R\,\delta X}{bV_0}\right)
+ \le (R+3)(V_0^2+\sqrt R\,\delta X).
+\end{equation}
+The unit term per numerator accounts for neighborhoods touching only one
+endpoint. Fix \(\delta=\kappa/(8\sqrt R(R+3))\). Since
+\(V_0^2/X=X^{-1/3}H_0^{-2/3}\le X^{-1/3}\), for large \(X\) at least
+\(\kappa X/2\) points remain unmarked, uniformly in \(h\).
+
+To see why a wide range can reach only marked points, we re-derive the
+curvature constraint without using the oracle. On a feasible range \([A,B]\),
+consider \(f(z)=z(H(z)-m)=bz^2-mz+aN\). On the integers of the range,
+\(0\le f(z)<H_0z\). The chord joining the two endpoints of \(f\) has height
+less than \(H_0M\) at \(M=\floor{(A+B)/2}\). Subtracting \(f(M)\), the
+difference is exactly \(b(M-A)(B-M)\). For \(w=B-A\ge2\), the product of the
+two lengths is \(\floor{w^2/4}\ge w^2/8\). Thus \(b<8\sqrt R H_0X/w^2\).
+Moreover, \(|H(B)-H(A)|=w|bAB-aN|/(AB)<H_0\). Since \(AB\le RN\) and
+\(|z^2-AB|\le Bw\), it follows that for every covered integer,
+\[
+ |b\alpha_z-a| \le \frac{|bAB-aN|+bBw}{N}
+ <\frac{RH_0}w+\frac{8RH_0}w=\frac{9RH_0}w .
+\]
+Now choose \(C\ge\max\{2,\sqrt{8\sqrt R},9R/\delta\}\). Whenever
+\(w\ge CH_0V_0\), we have \(b\le V_0\) and error \(\le\delta/V_0\), since
+\(X=H_0V_0^3\). Every range touching an unmarked point has fewer than
+\(CH_0V_0+1\) integers, including those of width zero or one. Even with
+overlaps, at least \(\kappa X/(2(CH_0V_0+1))\gg_R V_0^2\asymp_R V^2\) ranges
+are needed. The estimate includes the case of bounded \(V\).
+\end{proof}
+
+\paragraph{An alternative deduction, from measure to grid.}
+Lemma~3.2 of Ward and Maestro \cite{E01} considers \(P\ge1\) distinct forms
+\(g_i(p)=a_iN/p+b_i p\), with positive integer coefficients, and measurable
+sets \(S_i\) of heights. If the preimages cover a fraction \(\lambda>0\) of the
+length of \(J_R=[X/\sqrt R,X]\), then
+\(\sum_i |S_i|\gg_R\lambda^2X/\sqrt P\), where \(|\cdot|\) denotes linear
+measure. The integer grid alone has measure zero.
+
+Fix the list of \(B\) ranges of a chosen covering. For each range take the
+closed real interval between its discrete extreme heights. Its length is less
+than \(H_0\) for the moving origin and less than \(h+2\) at the vertex.
+Restrict the preimage to the real sector. Each monotone branch yields at most
+one interval, possibly a single point. The union \(E\) has at most \(2B\)
+components, even counting isolated points. A component of length \(d\) contains
+at most \(d+1\) integers. Hence \(|E|\ge\#(E\cap\Z)-2B\ge\kappa X-O(1)-2B\). If
+\(B\ge\kappa X/4\), we already have the desired lower order. Otherwise,
+\(|E|\gg_R X\). On the upper side, only at this point do we set \(p=N/z\). This
+swap interchanges the coefficients and satisfies \(1/R\le |dp/dz|\le1\),
+preserving a positive fraction in \(J_R\).
+
+Group the height intervals by form, taking their union. Then \(P\le B\) and
+\(\sum_i |S_i|\le BH_0\). The lemma gives \(BL\gg_R X/\sqrt B\), hence
+\(B\gg_R(X/L)^{2/3}\). This deduction holds for both origins. The selector and
+the grid require additional arguments.
+
+\paragraph{Why charge an empty-layer range.}
+If a moving range with \(K=0\) were free, the minimum cost would be precisely
+that of covering only the divisors in the grid. Indeed, every divisor forces at
+least one layer. For any \(z\nmid N\), take \(b=1\) and choose \(a>0\) coprime
+to \(z\). One can enforce the filter simultaneously by choosing admissible
+(necessarily nonzero) residues modulo the primes of \(W\) and residue \(1\)
+modulo the remaining primes of \(z\). Then \(H_{a,1}(z)=z+aN/z\) is not an
+integer and the isolated point has \(K=0\). Thus any covering of the divisors
+could be completed for free. At ratio \(2\), for a large prime \(N\) the cost
+would be zero, and for a product of two distinct primes it would be at most one
+per side. Extending the lower bound to that convention is false. This existence
+argument does not yield a fast method to discover the divisors.
+
+\subsection{A uniform grid, independent of the selector}
+
+We use an elementary fact about continued fractions. In the usual finite
+expansion of a positive rational (last partial quotient greater than \(1\),
+except for integers), successive convergents \(a/b,a'/b'\) have determinant of
+modulus \(1\). This follows by induction, as the next vector is a multiple of
+the current one plus the previous one. Replacing the last quotient by the full
+tail places the ratio between the two convergents. The interval between them
+has length \(1/(bb')\), so \(|b\alpha-a|\le 1/b'\). Equality is possible if the
+successor is terminal. The terminal convergent itself has zero error. The
+recurrences start with \((0,1),(1,0)\). The first two denominators may both be
+\(1\). We take the \emph{last} permitted convergent, including in this tie. For
+\(\alpha\in[1/2,1)\) we discard \(0/1\): if \(\alpha>1/2\) the next is \(1/1\),
+and if \(\alpha=1/2\) it is \(1/2\). In both cases, under a cap of at least
+\(2\), there is a positive candidate and all positive convergents lie in
+\([1/2,1]\).
+
+\begin{proposition}[Grid]\label{prop:grade}
+On both sides of ratio \(2\), consecutive ranges of width
+\(w_*=\floor{(Xh^2/9)^{1/3}}\), with the last range possibly narrower, admit
+unrestricted moving queries in number \(O(V^2)\).
+\end{proposition}
+\begin{proof}
+Start at either endpoint. Moving upward, with \(D=\max I\) for the chosen side
+\(I\), set \(B=\min(D,A+w_*)\) and resume at \(B+1\). Moving downward, set
+\(A=\max(\min I,B-w_*)\) and resume at \(A-1\). Stop as soon as the remainder
+is empty. If \(A=B\), use \(1/1\) and \(K\le1\), even if this is the sole point
+of the domain. For effective width \(0<w=B-A\le w_*\), set
+\(Q=\ceil{\sqrt{X/w}}\) and take the last convergent \(a/b\) of
+\(\alpha_*=AB/N\) with \(b\le Q\). Since \(X\ge8\) and \(2\le h\le X/4\), we
+have \(1\le w_*\le X/\sqrt[3]{144}<X\) and \(Q\ge2\). The endpoints give
+\(\alpha_*\in[1/2,2]\). If the expansion terminates within the cap, the error
+is zero. Otherwise, the successor has \(b'>Q\), so
+\(|b\alpha_*-a|\le1/b'<1/Q\). In particular,
+\(|\epsilon|=|b\alpha_*-a|/\alpha_*\le2/Q\). In \eqref{eq:mais},
+\(A(B-x)/x\le w\). In \eqref{eq:menos}, \(B(x-A)/x\) increases up to \(w\). We
+have \(A\ge X/\sqrt2\) and \(Q\le2\sqrt{X/w}\). Hence
+\[
+ \osc_{[A,B]\cap\Z} H\le\frac{bw^2}{4A}+|\epsilon|w
+ \le \left(\frac{\sqrt2}{2}+2\right)\frac{w^{3/2}}{\sqrt X}
+ \le 3\frac{w^{3/2}}{\sqrt X}\le h .
+\]
+The same calculation holds if \(w=1\), if the two endpoint heights coincide, or
+if the last range was truncated. For implementation, \(w_*\) is the largest
+integer with \(81w_*^6\le Nh^4\), and \(Q\) is the smallest positive integer
+with \(Q^4w^2\ge N\); one does not round \(X\) prior to these operations. There
+are exactly \(\ceil{\#I/(w_*+1)}=O(V^2)\) queries, completing the unrestricted
+case of Theorem~\ref{th:movel}.
+\end{proof}
+
+\begin{corollary}[Representation cost]\label{cor:custo}
+If an implementation materializes \(B\) queries and a dense polynomial of
+degree \(L\), it pays at least \(\max(B,L)\) writes, up to a constant. The
+minimum order of this expression is \(N^{1/5}\).
+\end{corollary}
+\begin{proof}
+Balancing \(L\) with \(N^{1/3}L^{-2/3}\) is equivalent to
+\(L^{5/3}\asymp N^{1/3}\). The integer choice \(L=\ceil{N^{1/5}}\) lies in the
+regime for large \(N\). Below this scale the lower bound for \(B\) dominates,
+and above it \(L\) dominates.
+\end{proof}
+This corollary concerns the cost of writing out these lists. It does not give a
+lower bound for general factoring, sparse leaves, implicit products, or queries
+that discard part of the grid beforehand.
+
+\section{Vertex selector and transport between sides}\label{sec:seletor}
+
+\subsection{Counting steps via convergents}
+
+\begin{proof}[Proof of the unrestricted part of Theorem~\ref{th:fixa}]
+The lower bound follows from Proposition~\ref{prop:inferior}. Start at the left
+end of \(I_+(R)\). For each convergent \(u/v\) of \(\alpha=z^2/N\) with
+\(v\le T_R\), test \(vz^2+uN\le(S_0+h)z\). Advance to the largest integer right
+endpoint among valid candidates, given by \eqref{eq:bordas}, and add one. It
+suffices to show that at each step there is a candidate with sufficient
+advance. The growth of denominators from the second onward is at least
+Fibonacci, giving \(O_R(\log N)\) candidates. All tests use integers of
+\(O_R(\log N)\) bits.
+
+Take the last convergent \(u/v\) with \(v\le2V\), which is permitted by
+\(T_R\) since \(V^3=X/h\ge4\). If there are two denominators equal to \(1\),
+both participate in the maximization. The auxiliary cutoff \(2V\) selects the
+last one in expansion order, regardless of ties in reach. Set
+\(e=|v\alpha-u|\). If a successor \(u'/v'\) exists, then \(v'>2V\) and
+\(e\le1/v'\); otherwise \(e=0\). Since \(u\ge v\) and \(z\ge X\), identity
+\eqref{eq:altura} gives
+\[
+ D_{u,v}(z)\le Xe^2/(4v).
+\]
+Whenever \(D_{u,v}(z)\le h/8\), the point \(z+\tfrac12\sqrt{hz/v}\) belongs to
+the block. Indeed, its distance to the center after this increment is at most
+\((1/\sqrt8+1/2)\sqrt{hz/v}<\sqrt{hz/v}\). The integer following the right edge
+surpasses the guaranteed real point, or else the walk terminates. If
+\(V/2\le v\le2V\), the excess is at most \(h/8\) and the advance is
+\(\gg X/V^2\). There are \(O_R(V^2)\) such steps, even when interleaved with
+others.
+
+Suppose \(v<V/2\) and call \(u/v\) an anchor. If it covers \(z\), the maximum
+reach choice passes beyond its right edge. This happens at most once per
+anchor. If it does not cover \(z\), then \(D_{u,v}(z)>h\), the successor
+exists, and
+\[
+ 2V<v'\le 1/e<\frac{\sqrt X}{2\sqrt{hv}}\le T_R .
+\]
+If the successor is terminal, its error is zero. Otherwise the next denominator
+exceeds \(v'\), so the error is at most \(1/v'\). Thus the excess of the
+successor is less than \(X/(4(2V)^3)=h/32\). To count these smaller advances,
+set \(d=|z-\sqrt{uN/v}|\). From \(e=vd(z+\sqrt{uN/v})/N\) it follows that
+\[
+ d\ll_R X/(vV),\qquad v'\ll_R X/(vd),\qquad
+ \text{advance}\ \gg_R \sqrt{hX/v'}\gg_R\sqrt{hvd}.
+\]
+Furthermore, \(d>\sqrt{hz/v}\ge hv\), since \(v^3\le V^3=X/h\). To the left of
+the center, an advance \(\Delta\) staying on that side reduces \(\sqrt d\) by
+\(\Delta/(\sqrt d+\sqrt{d-\Delta})\gg_R\sqrt{hv}\). To the right, to bound the
+number of steps from above it suffices to use the smallest guaranteed advance
+\(k\sqrt{hvd}\), with fixed \(k>0\). The gain in \(\sqrt d\) is at least
+\[
+ \frac{k\sqrt{hv}}{\sqrt{1+k\sqrt{hv/d}}+1}\gg_R\sqrt{hv}.
+\]
+With the anchor fixed, take on each side of the center the interval
+\(0\le d\le C_R X/(vV)\) containing all charged starting points. Count by
+variation only steps whose two cursors belong to the same interval. Since
+cursors increase, the stretches charged in this way have disjoint interiors,
+even if other anchors intervene. On each side there is at most one exit; a jump
+crossing the center is one such exit. Starting at the center cannot be a
+failure. Reserve one final step if the domain endpoint interrupts the advance.
+The available variation of \(\sqrt d\) yields at most
+\[
+ O_R\!\left(1+\sqrt{\frac{X}{vVhv}}\right)=O_R(1+V/v)
+\]
+steps per anchor. There are \(O_R(v)\) numerators for each \(v\), since
+\(\alpha\in[1,R]\) and \(e\le1/(2V)\). The sum
+\(\sum_{v<V/2}O_R(v+V)=O_R(V^2)\) completes the proof.
+\end{proof}
+
+\paragraph{The selector can miss the exact minimum.}
+Return to \(N=617,L=2\), without filter. We have \(I_+=[25,35]\cap\Z\) and
+\(\teto=11\), since \(8^4h^2<32N\le9^4h^2\). At \(25\),
+\(625/617=[1;77,8]\) has convergents \(1/1,78/77,625/617\). Only \(1/1\) fits
+below the cap, and its block ends at \(33\). At \(34\), the convergent \(2/1\)
+reaches \(35\). By contrast, the primitive pair \(3/2\) has \(S_0=123\), since
+\(121^2<24N\le123^2\), and maximum \(H_{3,2}(25)=3101/25<125=S_0+h\). Thus the
+minimum is one block, versus two from the selector.
+
+\paragraph{Baseline for the lower side.}
+The same increasing walk on \(I_-\) uses only positive convergents. Now
+\(\alpha,u/v\ge1/2\) and \(z\ge X/\sqrt2\), so
+\(D_{u,v}\le Xe^2/(\sqrt2\,v)\). In the case \(v\ge V/2\) the excess is at most
+\(h/(2\sqrt2)<h/2\); it suffices to replace the previous increment by
+\(\tfrac14\sqrt{hz/v}\), since \(1/\sqrt2+1/4<1\). When an anchor fails,
+\(v'\le1/e<\sqrt{X/(\sqrt2\,hv)}<\teto\), and the successor has excess less
+than \(h/8\). In the case \(v<V/2\), \(d>\sqrt{hz/v}\gg hv\). The same sum
+applies, with absolute constants. On either side, a \emph{selected} tangent
+never reappears, because the next cursor lies beyond its integer sublevel. This
+property will be used in the filtered swap.
+
+\subsection{Reciprocity and its discrete limits}
+
+\begin{proposition}[Inversion]\label{prop:inversao}
+The real vertex minima coincide on both sides of ratio \(R\) when swapping the
+coefficients is allowed. Inverting a covering of \(B\) blocks of the upper grid
+leaves \(O(B)\) lower integers to be completed. Allowing additional
+denominators, the lower minimum is \(\Theta_R(V^2)\).
+\end{proposition}
+\begin{proof}
+The identity \(H_{u,v}(z)=H_{v,u}(N/z)\) preserves the threshold, and \([a,b]\)
+maps to \([N/b,N/a]\). Inversion is a bijection of the full real intervals. On
+the upper range, the union of the \(B\) real sublevels of an integer covering
+leaves at most \(B+1\) gaps, including the endpoints. None has length greater
+than \(1\), as it would contain an integer. For \(y,z\ge X\), the distance
+after inversion is \(N|z-y|/(zy)\le |z-y|\). The inequality is strict for
+distinct endpoints, since \(zy>N\) in that case. A non-degenerate gap thus maps
+to length less than \(1\); a point gap also contains at most one integer.
+Hence at most \(B+1\) corrections suffice. For each uncovered integer choose
+\(u/v=z^2/N\) in lowest terms. Its center is \(z\) itself, and the denominator
+of this correction is \(N/\mdc(N,z^2)\). Even before corrections, the
+denominator of the inverted block is the old numerator \(u\). The endpoints of
+the sublevels are closed, including at tangency. If a trimmed block reduced to
+a point, its image is the reciprocal point. An empty trimmed block creates no
+range. Applying the upper selector and Proposition~\ref{prop:inferior}
+concludes the proof.
+\end{proof}
+
+Transport can violate the cap on \(v\). Even without a cap, the grid
+\(\{N/z:z\in I_+\}\) differs from the lower integer grid. Both strict
+inequalities between the two minima occur (Supplement, §C.2).
+
+\section{The cost of enforcing the characters}\label{sec:filtro}
+
+\subsection{A common local lemma}
+
+For \(\ell\nmid abN\), setting \(t=bx\) in the units modulo \(\ell\), the
+height reduces to \(t+Nab/t\). Two units give the same value precisely when
+they are equal or interchanged by the involution \(t\mapsto Nab/t\). There are
+\(1+\chi_\ell(Nab)\) fixed points and therefore \((\ell+\chi_\ell(Nab))/2\)
+images. If exactly one coefficient vanishes, there are \(\ell-1\) images. This
+explains \eqref{eq:filtro} via the hyperbolic sieve \cite{R07,R08}. The
+condition selects tangents; the budget here still counts all layers of the
+prescribed parity.
+
+\begin{lemma}[Admissible neighbors]\label{lem:bezout}
+If \(u,v\) are coprime positive integers, for each sign \(\sigma=\pm1\) choose
+\(c,d\) with \(vc-ud=\sigma\), \(0\le d\le v\), \(c\ge0\). For \(t\in\Z\),
+every pair \((a,b)=(c+tu,d+tv)\) satisfies \(\mdc(a,b)=1\), and for \(t\ge1\)
+both coordinates are positive. Among any \(W\) consecutive integers \(t\) there
+exists one satisfying \eqref{eq:filtro}.
+\end{lemma}
+\begin{proof}
+For \(v>1\), solve \(ud\equiv-\sigma\pmod v\) with \(1\le d<v\), and set
+\(c=(ud+\sigma)/v\). For \(v=1\), use \((c,d)=(1,0)\) for the positive sign and
+\((u-1,1)\) for the negative sign. The determinant is preserved, so no common
+divisor greater than \(1\) is possible. For each \(\ell\mid W\), the polynomial
+\(N(c+tu)(d+tv)\) is linear and non-constant if \(\ell\mid uv\), by the
+determinant: if \(\ell\mid u\) its slope is \(Ncv\not\equiv0\pmod\ell\), and if
+\(\ell\mid v\) its slope is \(Ndu\not\equiv0\pmod\ell\). In both cases the
+character sum is zero. Otherwise there are two distinct roots. By an affine
+change of variable, the character sum in this latter case is
+\(-\chi_\ell(Nuv)\). Indeed, on \(y^2=x(x-1)\) the factorization
+\((2x-1-2y)(2x-1+2y)=1\) gives exactly \(\ell-1\) solutions, i.e.,
+\(\sum_x\chi_\ell(x(x-1))=-1\). There are therefore
+\((\ell-2+\chi_\ell(Nuv))/2\ge(\ell-3)/2\) negative choices in the quadratic
+case and \((\ell-1)/2\) in the linear case. Combine one choice per prime via
+the Chinese Remainder Theorem. For \(W=1\) there is no restriction.
+\end{proof}
+
+\subsection{Moving origin without exceptions}
+
+\begin{proof}[Proof of the filtered part of Theorem~\ref{th:movel}]
+Write \(T_0(h)=\ceil{D}+2\), where \(D=2\sqrt[4]2\,V^{3/2}\). Choose
+\(C_W=4(W+1)^2\) and \(h'=C_Wh\), which is even. If \(V^3\ge4C_W\), then
+\(h'\le X/4\) and \(D\ge 8\sqrt[4]2\,(W+1)\). Hence
+\[
+ (W+1)T_0(h')\le (W+1)(D/\sqrt{C_W}+3)
+ =D/2+3(W+1)\le D\le T_0(h).
+\]
+If \(V^3<4C_W\), choose \((a,1)\) with \(1\le a\le W\) as in
+Proposition~\ref{prop:oraculo}. The oscillation is \(O_W(X)\). Splitting into
+bands as described below uses \(O_W(1+X/h)=O_W(1)\) ranges in this case, even
+if the vertex lies outside the sector.
+
+In the remaining regime, the unrestricted vertex walk with height \(h'\) yields
+\(O_W(V^2)\) blocks, with distinct pairs \((u,v)\), on either side. For each
+block choose \(1\le t\le W\) by Lemma~\ref{lem:bezout}. The new pair is
+positive, \(b\le(W+1)v\le\teto\), and
+\begin{equation}\label{eq:troca}
+ H_{a,b}(z)=\frac bv H_{u,v}(z)+\frac{\sigma N}{vz}.
+\end{equation}
+By the first form of \eqref{eq:altura}, the old width satisfies
+\(w\ll\sqrt{X(h'+2)/v}\). Since \(AB\ge N/2\), the oscillation of the extra
+term is \(Nw/(vAB)\le2w/v\). The total oscillation is therefore
+\[
+ \ll (W+1)(h'+2)+w/v.
+\]
+To specify the endpoints, set \(k=\floor{\sqrt{aN/b}}\). Split \([A,B]\) into
+\([A,\min(B,k)]\) and \([\max(A,k+1),B]\), discarding empty parts. This neither
+duplicates an integer vertex nor misses either of two tied discrete minima. On
+each nonempty branch, let \(m\) be the minimum on that branch. The
+intersections with the bands \([m+jh,m+(j+1)h)\) for
+\(0\le j\le\floor{(\max H-m)/h}\), with the maximum taken on the same branch,
+are integer intervals or empty. The index of each point is
+\(\floor{(H(z)-m)/h}\); a height on the dividing line enters the next band,
+including if it is the maximum. A constant or singleton branch uses only
+\(j=0\). On each nonempty piece \(J\), the oscillation is at most \(h\). Using
+the minimum \emph{of the piece} gives
+\[
+ M_H(J)\le m_J+h\le \lceil m_J\rceil_{a+b}+h=S_J+h .
+\]
+Thus the same construction also works for the closed moving rule, including for
+bounded \(V\). The lower bound follows by inclusion of families. Counting both
+endpoints on each branch, we spend
+\[
+ O_W\!\left(1+\frac{w}{vh}\right)
+ =O_W\!\left(1+(V/v)^{3/2}\right)
+\]
+queries per block, where the last expression is an upper bound.
+
+For \(v\ge V\) the cost per block is bounded. For \(v<V\), every relevant
+center is \(O(X)\) by \eqref{eq:altura}, hence \(u=O(v)\). Advancing beyond the
+endpoint of the original block ensures that each \((u,v)\) is charged only
+once, even if the new tangent is used across several pieces. The additional
+cost is
+\begin{equation}\label{eq:somafiltrada}
+ \ll_W V^{3/2}\sum_{v\le V} v\,v^{-3/2}
+ \ll_W V^2 .
+\end{equation}
+Here \(\sum_{1\le v\le V}v^{-1/2}\le1+\int_1^V x^{-1/2}\,dx\le2\sqrt V\). The
+constant terms are already paid for by the baseline blocks. The unrestricted
+lower bound remains necessary.
+\end{proof}
+
+\paragraph{More general fixed ratio.}
+For fixed \(R>1\), the same reduction holds with constants depending on \(R,W\)
+and a denominator cap of order \(V^{3/2}\). On the upper side, use \(T_R\) in
+the baseline walk. On the lower side, invert the real blocks of that walk as in
+Proposition~\ref{prop:inversao}. The swapped pairs remain distinct, and the new
+denominator is \(u=O_R(v)\). Restrict each interval to the lower grid and apply
+\eqref{eq:troca} directly to those intervals, even if they overlap. For the sum
+over the new denominator \(u\), there are \(O_R(u)\) old denominators \(v\),
+since \(u/v\ge1\). Trimming uses the ceiling at the inverted left endpoint and
+the floor at the right; empty intervals are discarded. Now \(AB\ge N/R\), which
+changes only the constant in the oscillation. The \(O_R(V^2)\) residual
+integers receive filtered singleton queries with denominator \(1\). Thus, for
+this extension, one need not assume that the first positive convergent has
+denominator at most \(2\) outside \([1/2,2]\).
+
+\subsection{Indispensable anchors at the vertex}
+
+\begin{proposition}[Vertex obstruction]\label{prop:ancora}
+In \(I_-\), under the filtered hypotheses of Theorem~\ref{th:fixa}, every
+vertex covering with \(v\le\teto\) requires \(\Omega_W(V^{3/2})\) distinct
+exceptions. More precisely, fix \([s,t]\subset(1/2,1)\) with \(s<t\). For
+sufficiently large \(V\) and reduced \(a/b\in[s,t]\), consider the floor and
+ceiling of \(c=X\sqrt{a/b}\). If \(b\le V^{3/4}/8\), only the anchor \(a/b\)
+itself covers either of these integers under \(\teto\). If
+\(3V^{3/4}\le b\le\teto/(2W)\), a single admissible neighbor covers both under
+\(\teto\). For fixed \(a/b\), covering either integer with another tangent
+requires \(v\gg V^3/b^2\), even without a cap.
+\end{proposition}
+\begin{proof}
+For \(z\in\{\floor c,\ceil c\}\) and large \(X\), we have \(z\in I_-\),
+\(|z-c|\le1\), and \(|b\alpha-a|=b|z-c|(z+c)/N\le2b/X\). Write \(G=h+2\). If
+\((u,v)\) covers \(z\) at the vertex, then \(D_{u,v}(z)<G\). Since
+\(|z\sqrt v-\sqrt{uN}|<\sqrt{Gz}\), the difference of squares gives
+\begin{equation}\label{eq:privado}
+ |v\alpha-u|\le \frac{2z\sqrt{vGz}+Gz}{N}.
+\end{equation}
+For a distinct pair, integrality of the determinant forces
+\[
+ 1\le |bu-av|\le b|v\alpha-u|+v|b\alpha-a|
+ \le 2b\sqrt{3v/V^3}+3b/V^3+2vb/X,
+\]
+since \(z\le X\) and \(G\le3h\). For large \(V\), \(2V^{3/2}\le\teto\le3V^{3/2}\).
+If \(v\le\teto\) and \(b\le V^{3/4}/8\), the right-hand side is at most
+\(3/4+o(1)\) uniformly, because \(X=hV^3\). Only the anchor can cover \(z\),
+and it indeed covers \(z\) since \(D_{a,b}(z)\le b/z\ll b/X\).
+
+To count exceptions, take for instance \([s,t]=[3/5,9/10]\). Fix a prime
+\(\ell\mid W\) and impose \((a,b)\equiv(0,1)\pmod\ell\). All such anchors
+violate the filter. To make the count explicit, let
+\(\mathcal T=\{(x,y):0<y\le1,\ sy\le x\le ty\}\), where \([s,t]\) is the chosen
+subinterval, and set \(Y=V^{3/4}/8\). In M\"obius inversion for
+\(\mdc(a,b)=1\), common divisors \(k\) divisible by \(\ell\) do not contribute.
+For every other \(k\le Y\), dividing the coordinates by \(k\) leaves a
+prescribed residue class per coordinate in the region \((Y/k)\mathcal T\).
+Specifically, with \(D=Y/k\), for each \(y\equiv k^{-1}\pmod\ell\) with
+\(1\le y\le D\), there are \((t-s)y/\ell+O(1)\) multiples of \(\ell\) in
+\([sy,ty]\). These \(y\) sum to \(D^2/(2\ell)+O_\ell(D+1)\). The count is
+\(\operatorname{area}(\mathcal T)D^2/\ell^2+O_\ell(1+D)\), including both
+boundaries. The sum weighted by \(\mu(k)\), completed by the absolutely
+convergent tail of \(\sum k^{-2}\), is
+\[
+ \frac{\operatorname{area}(\mathcal T)Y^2}{\ell^2}
+ \prod_{\substack{p\ \mathrm{prime}\\p\ne\ell}}(1-p^{-2})
+ +O_\ell(Y\log(2Y)).
+\]
+The tail error is \(O(Y)\), and \(\sum_{k\le Y}(1+Y/k)=O(Y\log(2Y))\). The
+product is positive by convergence of \(\sum_p p^{-2}\). Each reduced fraction
+counted forces a distinct exceptional tangent, yielding the lower bound.
+
+To see the role of the constant, suppose \(3V^{3/4}\le b\le\teto/(2W)\). The
+interval \([\teto/2,\teto]\) has length at least \(Wb\), so it contains \(W\)
+consecutive terms of the denominator progression of neighbors \(bu-av=1\). By
+Lemma~\ref{lem:bezout}, one of them gives an admissible pair \((u,v)\). For
+both values of \(z\), \(|v\alpha-u|\le 1/b+2v/X\). Since \(\alpha\ge1/2\),
+\eqref{eq:altura} gives
+\[
+ \frac{D_{u,v}(z)}h\le\frac{3V^3}{v}(1/b+2v/X)^2
+ \le\frac{6V^3}{vb^2}+\frac{24V^3v}{X^2}\le\frac23+o(1)<1 .
+\]
+This guarantees vertex coverage. For fixed \(W\) and large \(V\),
+\(4V^{3/4}\le\teto/(2W)\). Subtracting the M\"obius counts at cutoffs
+\(4V^{3/4}\) and \(3V^{3/4}\) yields \(\gg_W V^{3/2}\) filter-excluded anchors
+between these cutoffs. For each one, an admissible neighbor covers both
+integers, with no guarantee for the remainder of the block.
+
+For fixed \(b\), return to the determinant inequality with
+\(v\le \lambda' V^3/b^2\). The right-hand side is
+\(O(\sqrt{\lambda'}+b/V^3+\lambda'/(hb))\), which is less than \(1\) for small
+\(\lambda'\) and large \(V\).
+\end{proof}
+
+\subsection{Hybrid construction and enlarged cap}
+
+\begin{proof}[Completion of Theorem~\ref{th:fixa}]
+Work in \(I_-\) in the increasing direction, and set \(Q=\ceil{C_W V}\) with
+\(C_W\) sufficiently large. Choose the last convergent \(a/b\) of \(\alpha\)
+with \(b\le Q\). We have \(e=|b\alpha-a|\le1/Q\). For the neighbors
+\(bu-av=\sigma\), take the sign of \(b\alpha-a\), or either sign when \(e=0\).
+With a constant \(C\) to be fixed, define
+\[
+ U=\max\{Q,CV^3/b^2\},\qquad t=\min\{1/e,U\},\quad 1/0=+\infty .
+\]
+The denominators of the neighbors form an arithmetic progression of step \(b\).
+By Lemma~\ref{lem:bezout}, there is an admissible neighbor with
+\(t\le v\le t+Wb\). Since \(v\ge Q\), the numerator \(u=(av+\sigma)/b\) is
+positive for large \(V\). We have
+\[
+ |v\alpha-u|=|ve-1|/b\le We+\mathbf 1_{\{t=U\}}/b.
+\]
+On the lower range, \eqref{eq:altura} implies
+\(D_{u,v}\le3X|v\alpha-u|^2/v\), as it suffices to retain \(v\alpha\) in the
+denominator. Thus
+\[
+ D_{u,v}\le 6XW^2/Q^3+6X/(b^2U)<h/8
+\]
+by choosing, in this construction, \(C_W^3>96W^2\) and \(C>96\) (here \(C_W\)
+is independent of the choice made for the moving origin). Indeed, if
+\(t=1/e\), then \(0\le ve-1\le Wbe\). If \(t=U\), then \(Ue\le1\) and
+\(v\ge U\), including when \(e=0\); in that case the \(1/b\) term contributes
+at most \(6X/(b^2U)\) after squaring. In all cases \(v=O_W(V^3)\). For a fixed
+anchor near the rounded center of the preceding proposition, the last
+convergent chosen is the anchor itself when \(V\) is large: if it were
+\(a'/b'\), the determinant would have modulus \(\le b/Q+O(Qb/X)=o(1)\). In that
+case \(v=O_W(V^3/b^2)\), completing the local estimate as well. Fixed excluded
+anchors exist, for example by taking the numerator divisible by a prime of
+\(W\).
+
+\paragraph{Keeping the short cap.}
+Use the neighbor if \(v\le\teto\). If \(v>\teto\), then
+\(t>\teto-Wb=(1-o(1))\teto\), since \(WQ=o(\teto)\). Hence
+\(e\le(1+o(1))/\teto\) and \(U\ge t\gg\teto\). Since \(Q=o(\teto)\), this
+implies \(b^2\ll V^3/\teto\), i.e., \(b\ll V^{3/4}\). The anchor itself
+satisfies
+\[
+ D_{a,b}(z)\le Xe^2/(\sqrt2\,b)
+ \le (1+o(1))h/(8b),
+ \qquad \teto^2\ge4\sqrt2\,X/h .
+\]
+In particular, for large \(V\) we have \(D_{a,b}\le h/4\), which provides
+enough slack for an increment \(\tfrac14\sqrt{hz/b}\). Use it up to the end of
+its block; the cursor then passes permanently beyond that interval. Since there
+are \(O(b)\) numerators for each \(b\), this fallback involves
+\(O_W(V^{3/2})\) tangents, even counting those that happen to pass the filter.
+
+\paragraph{Summing the advances, valid for both constructions.}
+Set \(d=|\alpha-a/b|\), so \(e=bd\) and \(0\le d\le1/(bQ)\). The denominator
+used, whether the neighbor or the anchor itself, is
+\[
+ \ll_W V+\min\{1/(bd),V^3/b^2\}.
+\]
+Indeed, \(t+Wb\le Q+Wb+\min\{1/e,CV^3/b^2\}\), and the fallback \(b\) is also
+\(O_W(V)\). In both cases there is a fixed slack in height. The advance
+argument of Section~\ref{sec:seletor} guarantees an increment in \(z\) of order
+at least \(\sqrt{hX/v}\) for denominator \(v\), except at the final step. In
+the \(\alpha\)-coordinate this gives
+\begin{equation}\label{eq:passo}
+ \Delta\alpha\gg_W \min\{V^{-2},\max(K_b,\sqrt{K_b d})\},
+ \qquad K_b=b/V^3 .
+\end{equation}
+Here \(1/\sqrt{V^3v}\) comes from dividing the advance in \(z\) by \(X\). When
+\(d=0\), the term \(1/(bd)\) is infinite and the contribution of the second
+branch of \eqref{eq:passo} is \(K_b\). On each side of the anchor, use the
+increasing function \(F(d)=V^2d+\sqrt{1+d/K_b}\). If the minimum in
+\eqref{eq:passo} is the first term, the first summand of \(F\) changes by at
+least a constant. Otherwise, with \(x=d/K_b\), the change in \(x\) is at least
+\(k\sqrt{1+x}\) for a fixed \(k>0\). Approaching the center, rationalizing the
+difference of square roots gives a change of at least \(k/2\). Moving away, at
+the smallest permitted jump, the change is
+\[
+ \frac{k}{\sqrt{1+k/\sqrt{1+x}}+1}\ge\frac{k}{\sqrt{1+k}+1}.
+\]
+For the same anchor and the same side, the variation intervals do not overlap,
+even if other steps intervene. We charge separately the last exit on each side
+(including a jump crossing the center), a possible start exactly at the center,
+and the terminal step; each event occurs at most once per anchor. On
+\(0\le d\le1/(bQ)\), \(V^2d\le V^2/(bQ)\) and \(d/K_b\le V^3/(b^2Q)\), so the
+total variation is \(O_W(1+V/b)\). Summing \(O_W(b(1+V/b))\) over \(b\le Q\)
+gives \(O_W(V^2)\) steps for both the enlarged-cap and hybrid constructions.
+Proposition~\ref{prop:ancora} provides the lower order of exceptions.
+\end{proof}
+
+\paragraph{If both origins use the first excess layer.}
+Another comparison is also possible. Enlarge the vertex rule to
+\(M_H<S_0+h+2\) while keeping the original moving rule. Then
+\(D_{u,v}<h+4\le3h\). In Proposition~\ref{prop:ancora} it suffices to set
+\(G=h+4\) in \eqref{eq:privado}; the bound \(G\le3h\) preserves the cutoff
+\(V^{3/4}/8\). The previous fixed-origin construction remains valid by
+inclusion. Thus, under this common boundary as well, the minimum number of
+exceptions at the vertex has order \(V^{3/2}\), whereas for the moving origin
+it is zero.
+
+\section{A finite comparison with boundary control}\label{sec:experimentos}
+
+The preceding proofs are independent of this finite verification. Consider
+\[
+ N_{56}=52\,940\,715\,996\,878\,791
+ =212\,064\,011\cdot249\,644\,981.
+\]
+For \(L=33\), \(h=64\), the lower domain is
+\([162\,697\,136,230\,088\,496]\cap\Z\), with \(67\,391\,361\) integers and
+\(\teto=4\,512\). Table~\ref{tab:contagens} specifies the optimization problem
+in each row.
+
+\begin{center}\begin{minipage}{\linewidth}
+\centering\small
+\captionsetup{type=table}\caption{Origin, restriction, and objective for \(N_{56}\). Here \(E\) counts exceptions
+and \(B\) counts blocks. The lexicographic minimum minimizes \(E\) first.}
+\label{tab:contagens}
+\begin{tabular}{@{}llrlr@{}}
+\toprule
+Origin & \(W\) & Cap & Objective & Result\\
+\midrule
+Vertex & 1 & \(4\,512\) & minimum of \(B\) & \(3\,735\)\\
+Vertex & 35 & \(4\,512\) & minimum of \((E,B)\) & \((46,7\,821)\)\\
+Vertex & 35 & \(871\,804\) & realization with \(E=0\) & \(8\,868\)\\
+Vertex & 35 & \(871\,804\) & minimum of \(B\) with \(E=0\) & \(8\,342\)\\
+Moving & 1 & \(4\,512\) & minimum of \(B\) & \(3\,603\)\\
+Moving & 35 & \(4\,512\) & minimum of \(B\) with \(E=0\) & \(8\,608\)\\
+\midrule
+Closed moving & 1 & \(4\,512\) & minimum of \(B\) & \(3\,679\)\\
+Closed moving & 35 & \(4\,512\) & minimum of \(B\) with \(E=0\) & \(8\,801\)\\
+\bottomrule
+\end{tabular}
+\end{minipage}\end{center}
+
+\paragraph{Reading the table.}
+Without a filter, the relative change from the vertex is
+\(100(3\,603-3\,735)/3\,735\simeq-3.53\%\). With \(W=35\) and cap \(4\,512\),
+one goes from \(46\) exceptions to zero with
+\(100(8\,608-7\,821)/7\,821\simeq+10.06\%\) more blocks. Here the objectives
+differ: at the vertex one minimizes the number of blocks after minimizing the
+exceptions, since requiring zero exceptions under that cap is infeasible; the
+moving row minimizes blocks already under the full filter.
+
+\paragraph{One change at a time.}
+Replace only \(S_0\) by \(S\) in the closed inequality. Without a filter, the
+minima drop from \(3\,735\) to \(3\,679\) and, upon adopting the original
+moving boundary, to \(3\,603\). Of the \(132\) blocks saved in this order of
+comparison, \(56\) are attributable to the origin and \(76\) to the boundary.
+With \(W=35\), the closed moving rule already achieves zero exceptions in a
+minimum of \(8\,801\) blocks; the original boundary saves \(193\) blocks under
+the same requirement. The difference of \(980\) relative to \(7\,821\) includes
+the change of objective. These counts pertain to a single instance and do not
+estimate factoring time.
+
+\paragraph{Certificates of minimality.}
+The right endpoints of the ranges in each partition serve as marks. If no
+permitted block covers two consecutive marks, then each block covers at most
+one mark, so the number of marks is a lower bound attained by the partition
+itself. In the lexicographic case, \(46\) points require exceptions. At each
+point, one exceptional interval contains all blocks serving that point and no
+other witness. Hence any covering with \(46\) exceptions can use these
+representatives by substitution. Pairwise exclusion then applies to these
+representatives together with all admissible tangents. Section~C.3 of the
+Supplement describes the enumeration and reproduction data.
+
+\section{Dependencies}\label{sec:deps}
+
+This note makes no claim of bibliographic priority over the geometric
+constructions, filters, or external results used.
+
+Earlier working notes on the hyperbola contain the selector, inversion, oracle,
+grid, filtered swap, and vertex obstruction; Supplement §D documents these
+constructions and external contributions. The discrete proof and the
+constructions are independent of results on phases and prime distribution.
+
+Lemma~3.2 of Ward and Maestro \cite{E01} already gives the measure-theoretic
+estimate used in §3.1. Harvey and Hittmeir \cite[Proposition 3.3]{R04} control
+the local variation of combinations of factors under a congruence. The modular
+image count of §5.1 has antecedents in \cite{E04,R07,R08}. Statistics of Farey
+gaps under divisibility constraints \cite{R18,R19} measure a different
+quantity. The specific question here is how many filter violations are
+unavoidable in order to cover all integers under a common denominator cap.
+
+\section{Scope of the results}
+
+The filter is fixed. The constants in Theorems~\ref{th:movel}
+and~\ref{th:fixa} may grow with \(W\). The cost counts every range, including
+when \(K=0\), and excludes the search for the covering. Eliminating exceptions
+under \(\teto\) does not imply reducing the number of ranges or the running
+time of a complete factorization.
+
+\paragraph{Resources and AI assistance.}
+All proofs admit manual verification. The development and review of the
+arguments, the writing, and the scripts benefited from AI assistance (Codex).
+The exact computations and typesetting were carried out on a local computer.
+Reproducing the certificates requires no AI.
+
+\bibliographystyle{numerico}
+\bibliography{referencias}
+\end{document}

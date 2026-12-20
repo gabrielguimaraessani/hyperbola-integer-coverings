@@ -1,0 +1,11 @@
+integridade.py | saída idêntica à referência
+geometria.py | saída idêntica à referência
+movel.py | saída idêntica à referência
+extensoes.py | saída idêntica à referência
+vertice.py | saída idêntica à referência
+teto_critico.py | saída idêntica à referência
+filtro.py | saída idêntica à referência
+bordas.py | saída idêntica à referência
+painel.py | saída idêntica à referência
+algebra.py | saída idêntica à referência
+Todas as verificações portáteis passaram.

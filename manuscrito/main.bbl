@@ -1,0 +1,67 @@
+\begin{thebibliography}{99}
+\small
+
+\bibitem{E01}
+Sean Ward and {Maestro}. \emph{Floors for deterministic integer factoring:
+  covering models, partial information, the additive structure of the
+  Lehman--Harvey start set, and three further floors}.
+{iGent AI}, technical report, September 2, 2026. Lemmas 2.7, 3.1, and 3.2,
+  pp.~12 and 14--15. Proposition 11.2, p.~29.
+  \url{https://igent.ai/research/floors-not-bounds/factoring_report.pdf}
+
+\bibitem{E04}
+Pantelimon St{\u a}nic{\u a}, Erik Mulder and Markus Hittmeir.
+  \emph{Multi-target hyperbolic sieves and elliptic trace obstructions}.
+Preprint, arXiv:2606.13018v2, 2026. \url{https://arxiv.org/abs/2606.13018v2}
+
+\bibitem{R01}
+R.~Sherman Lehman. \emph{Factoring Large Integers}.
+Mathematics of Computation 28 (1974), 637--646.
+  \url{https://doi.org/10.1090/S0025-5718-1974-0340163-2}
+
+\bibitem{R02}
+Markus Hittmeir. \emph{A time-space tradeoff for Lehman's deterministic integer
+  factorization method}.
+Mathematics of Computation 90 (2021), 1999--2010.
+  \url{https://arxiv.org/abs/2006.16729}
+
+\bibitem{R03}
+David Harvey. \emph{An exponent one-fifth algorithm for deterministic integer
+  factorisation}.
+Mathematics of Computation 90 (2021), 2937--2950.
+  \url{https://arxiv.org/pdf/2010.05450}
+
+\bibitem{R04}
+David Harvey and Markus Hittmeir. \emph{A log-log speedup for exponent
+  one-fifth deterministic integer factorisation}.
+Mathematics of Computation 91 (2022), 1367--1379.
+  \url{https://arxiv.org/pdf/2105.11105}
+
+\bibitem{R06}
+David Harvey. \emph{Recent progress on deterministic integer factorisation}.
+Author's slides.
+  \url{https://web.maths.unsw.edu.au/~davidharvey/talks/rtca2023.pdf}
+
+\bibitem{R07}
+Markus Hittmeir. \emph{Integer factorization as subset-sum problem}.
+\url{https://arxiv.org/pdf/2205.10074}
+
+\bibitem{R08}
+Amanda Bower, Ron Evans, Victor Luo and Steven~J. Miller. \emph{Coordinate sum
+  and difference sets of d-dimensional modular hyperbolas}.
+\url{https://arxiv.org/pdf/1212.2930}
+
+\bibitem{R18}
+Byron Heersink. \emph{Poincar{\'e} sections for the horocycle flow in covers of
+  {SL}(2,{R})/{SL}(2,{Z}) and applications to Farey fraction statistics}.
+\url{https://arxiv.org/pdf/1403.7502}
+
+\bibitem{R19}
+Florin~P. Boca, Byron Heersink and Paul Spiegelhalter. \emph{Gap distribution
+  of Farey fractions under some divisibility constraints}.
+\url{https://arxiv.org/pdf/1301.0277}
+
+\bibitem{R46}
+{NIST}. \emph{Digital Library of Mathematical Functions}.
+\S 27.15, Chinese Remainder Theorem. \url{https://dlmf.nist.gov/27.15}
+\end{thebibliography}

@@ -1,0 +1,6 @@
+Traçado fonte 193 | teto=4512, blocos=8360, exceções=46
+fonte 210 | testemunhas distintas=46, opções=278, um superintervalo por testemunha
+Traçado fonte 193 | teto=871804, blocos=8868, exceções=0
+Teto mínimo para E=0 | z=230088496, ausência até 871803, testemunha 871803/871804. Mínimo de blocos verificado por teto_critico.py.
+fonte 201 | mínimo livre=3735
+fonte 210 | mínimo lexicográfico=(E=46, B=7821)

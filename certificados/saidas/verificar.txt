@@ -1,0 +1,12 @@
+N=52940715996878791 L=33 h=64 domínio=[162697136,230088496] inteiros=67391361 T0=4512
+Testemunhas=46, opções=278, admissíveis=0, um máximo por ponto.
+Em 230088496, primeiro par admissível=871803/871804.
+Cobertura de controle T=4512 B=8360 falhas=46
+Cobertura de controle T=871804 B=8868 falhas=0
+fixa W=1 T=4512 E=0 B=3735 duplas excluídas=3734
+fixa W=35 T=4512 E=46 B=7821 duplas excluídas=7820
+fixa W=35 T=871804 E=0 B=8342 duplas excluídas=8341
+movel W=1 T=4512 E=0 B=3603 duplas excluídas=3602
+movel W=35 T=4512 E=0 B=8608 duplas excluídas=8607
+fechada W=1 T=4512 E=0 B=3679 duplas excluídas=3678
+fechada W=35 T=4512 E=0 B=8801 duplas excluídas=8800

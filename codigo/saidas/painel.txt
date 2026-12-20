@@ -1,0 +1,8 @@
+L=9, módulo=2, teto=12575, blocos=17223, pares/ímpares/terminais=14431/2792/0, mediana fixa/local=0.674631035561/0.674631035561
+L=33, módulo=2, teto=6289, blocos=7055, pares/ímpares/terminais=5905/1150/0, mediana fixa/local=0.685733998356/0.685733998356
+L=33, módulo=24, teto=6289, blocos=4155, pares/ímpares/terminais=3139/1016/0, mediana fixa/local=0.605487192616/0.830609708567
+Histórico | denominador hipotético=16875, numeradores compatíveis com 83,95%=[14166, 14167]
+Se os arredondamentos de fonte 184 e fonte 316 forem simultâneos | pares/ímpares=(14166, 2709)
+Histórico | denominador hipotético=16878, numeradores compatíveis com 83,95%=[14169]
+Se os arredondamentos de fonte 184 e fonte 316 forem simultâneos | pares/ímpares=(14169, 2709)
+Nenhuma escolha de contagem histórica. fonte 237 confere nos dois controles de L=33.

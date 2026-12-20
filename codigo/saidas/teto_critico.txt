@@ -1,0 +1,4 @@
+H4 | N=52940715996878791, L=33, W=35, teto=871804, domínio fechado=[162697136,230088496]
+Cobertura positiva=8342, marcas distintas=8342, pares consecutivos incompatíveis=8341
+Denominadores examinados com repetição=14598477, pares filtrados testados com repetição=78712
+Mínimo de blocos sem exceção no teto crítico=8342
