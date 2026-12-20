@@ -1,0 +1,124 @@
+\begin{thebibliography}{99}
+\small
+
+\bibitem{E01}
+Sean Ward and {Maestro}. \emph{Floors for deterministic integer factoring:
+  covering models, partial information, the additive structure of the
+  Lehman--Harvey start set, and three further floors}.
+{iGent AI}, technical report, September 2, 2026. Lemmas 2.7, 3.1, and 3.2,
+  pp.~12 and 14--15. Proposition 11.2, p.~29.
+  \url{https://igent.ai/research/floors-not-bounds/factoring_report.pdf}
+
+\bibitem{E04}
+Pantelimon St{\u a}nic{\u a}, Erik Mulder and Markus Hittmeir.
+  \emph{Multi-target hyperbolic sieves and elliptic trace obstructions}.
+Preprint, arXiv:2606.13018v2, 2026. \url{https://arxiv.org/abs/2606.13018v2}
+
+\bibitem{R01}
+R.~Sherman Lehman. \emph{Factoring Large Integers}.
+Mathematics of Computation 28 (1974), 637--646.
+  \url{https://doi.org/10.1090/S0025-5718-1974-0340163-2}
+
+\bibitem{R02}
+Markus Hittmeir. \emph{A time-space tradeoff for Lehman's deterministic integer
+  factorization method}.
+Mathematics of Computation 90 (2021), 1999--2010.
+  \url{https://arxiv.org/abs/2006.16729}
+
+\bibitem{R03}
+David Harvey. \emph{An exponent one-fifth algorithm for deterministic integer
+  factorisation}.
+Mathematics of Computation 90 (2021), 2937--2950.
+  \url{https://arxiv.org/pdf/2010.05450}
+
+\bibitem{R04}
+David Harvey and Markus Hittmeir. \emph{A log-log speedup for exponent
+  one-fifth deterministic integer factorisation}.
+Mathematics of Computation 91 (2022), 1367--1379.
+  \url{https://arxiv.org/pdf/2105.11105}
+
+\bibitem{R05}
+David Harvey and Markus Hittmeir. \emph{Deterministic methods for finding
+  elements of large multiplicative order}.
+Research in Number Theory 12 (2026). Article 123.
+  \url{https://doi.org/10.1007/s40993-026-00824-0}
+
+\bibitem{R06}
+David Harvey. \emph{Recent progress on deterministic integer factorisation}.
+Author's slides.
+  \url{https://web.maths.unsw.edu.au/~davidharvey/talks/rtca2023.pdf}
+
+\bibitem{R07}
+Markus Hittmeir. \emph{Integer factorization as subset-sum problem}.
+\url{https://arxiv.org/pdf/2205.10074}
+
+\bibitem{R08}
+Amanda Bower, Ron Evans, Victor Luo and Steven~J. Miller. \emph{Coordinate sum
+  and difference sets of d-dimensional modular hyperbolas}.
+\url{https://arxiv.org/pdf/1212.2930}
+
+\bibitem{R09}
+Pantelimon St{\u a}nic{\u a}. \emph{Improved deterministic integer
+  factorization by quadratic-image sieving}.
+Preprint, November 2026. \url{https://arxiv.org/abs/2611.06580}
+
+\bibitem{R10}
+Yiming Gao, Yansong Feng, Honggang Hu and Yanbin Pan. \emph{On Factoring and
+  Power Divisor Problems via Rank-3 Lattices and the Second Vector}.
+Preprint. \url{https://arxiv.org/abs/2512.19076}
+
+\bibitem{R11}
+Erik Mulder and Markus Hittmeir. \emph{An exponent one-sixth factoring
+  algorithm for balanced semiprimes}.
+Preprint, December 2026. \url{https://arxiv.org/abs/2612.18542}
+
+\bibitem{R12}
+Alin Bostan and Sergey Yurkevich. \emph{Fast Computation of the N-th Term of a
+  q-Holonomic Sequence and Applications}.
+\url{https://arxiv.org/pdf/2012.08656}
+
+\bibitem{R13}
+John~H. Castillo and Jhony~Fernando Caranguay~Mainguez. \emph{The set of
+  k-units modulo n}.
+\url{https://arxiv.org/pdf/1708.06812}
+
+\bibitem{R15}
+David Adjiashvili, Sebastian Stiller and Rico Zenklusen. \emph{Bulk-Robust
+  Combinatorial Optimization}.
+Mathematical Programming 149 (2015).
+  \url{https://doi.org/10.1007/s10107-014-0760-6}
+
+\bibitem{R18}
+Byron Heersink. \emph{Poincar{\'e} sections for the horocycle flow in covers of
+  {SL}(2,{R})/{SL}(2,{Z}) and applications to Farey fraction statistics}.
+\url{https://arxiv.org/pdf/1403.7502}
+
+\bibitem{R19}
+Florin~P. Boca, Byron Heersink and Paul Spiegelhalter. \emph{Gap distribution
+  of Farey fractions under some divisibility constraints}.
+\url{https://arxiv.org/pdf/1301.0277}
+
+\bibitem{R20}
+Jaroslav Han{\v c}l and Ond{\v r}ej Turek. \emph{One-sided Diophantine
+  approximations}.
+\url{https://arxiv.org/pdf/1809.01013}
+
+\bibitem{R23}
+Ian Short. \emph{Ford circles, continued fractions, and best approximation of
+  the second kind}.
+\url{https://arxiv.org/pdf/0912.1997}
+
+\bibitem{R24}
+Boris Springborn. \emph{The hyperbolic geometry of Markov's theorem on
+  Diophantine approximation and quadratic forms}.
+\url{https://arxiv.org/pdf/1702.05061}
+
+\bibitem{R43}
+Jeffrey~C. Lagarias and David~Harry Richman. \emph{The floor quotient partial
+  order}.
+\url{https://arxiv.org/pdf/2212.11689}
+
+\bibitem{R46}
+{NIST}. \emph{Digital Library of Mathematical Functions}.
+\S 27.15, Chinese Remainder Theorem. \url{https://dlmf.nist.gov/27.15}
+\end{thebibliography}

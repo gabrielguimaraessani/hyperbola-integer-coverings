@@ -1,0 +1,751 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=27mm,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage[labelsep=period,font=small,labelfont=bf]{caption}
+\usepackage{xcolor}
+\definecolor{azul}{RGB}{18,63,94}
+\usepackage[colorlinks=true,allcolors=azul,pdfencoding=auto]{hyperref}
+\hypersetup{pdftitle={Supplement. Integer Coverings of the Hyperbola with Fixed and Moving Origins},
+ pdfauthor={Gabriel Magalhães Nunes Guimarães}}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape Supplement. Integer Coverings of the Hyperbola}
+\fancyhead[R]{\small Gabriel M. N. Guimarães}
+\fancyfoot[C]{\thepage}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\mdc}{\gcd}
+\newcommand{\ordem}{\operatorname{ord}}
+\newcommand{\finito}{\textsc{Finite verification}}
+\newcommand{\teto}{T_0}
+\title{\bfseries Supplement to \emph{Integer Coverings of the Hyperbola with Fixed and Moving Origins}}
+\author{Gabriel Magalh\~aes Nunes Guimar\~aes\\[0.3em]
+{\small ORCID: \href{https://orcid.org/0000-0001-6289-2233}{0000-0001-6289-2233} \quad\textbar\quad License: \href{https://creativecommons.org/licenses/by/4.0/}{CC-BY-4.0}}}
+\date{December 16, 2026}
+\begin{document}
+\maketitle
+
+\noindent Sections~A and~B collect the geometric and algebraic complements.
+Section~C describes the certificates and boundary verifications. Sections~D
+and~E describe the dependencies, the scope of the bibliographic comparison, and
+the resources used. The main proofs are in the paper. References to sections,
+equations, and results numbered with Arabic numerals refer to the paper up to
+Proposition~11 and equation~(12). The data and scripts are files separate
+from the PDF.
+
+\paragraph{Conventions for standalone reading.}
+Let \(N\) be an odd non-square integer, \(X=\sqrt N\), \(L\) an integer,
+\(2\le h=2(L-1)\le X/4\), and \(V=(X/h)^{1/3}\). The lower and upper sectors
+are the integers in \([X/\sqrt R,X]\) and \([X,\sqrt R\,X]\), respectively,
+with \(R=2\) unless stated otherwise. For coprime \(a,b>0\) and
+\(\alpha=z^2/N\),
+\[
+ H_{a,b}=bz+aN/z,\qquad D_{a,b}=H_{a,b}-2\sqrt{abN}
+ =\frac{b(z-\sqrt{aN/b})^2}{z}
+ =\frac{N(b\alpha-a)^2}{z(\sqrt{b\alpha}+\sqrt a)^2}.
+\]
+At the discrete extrema \(m,M_H\) of a closed integer range, denote by
+\(S_0,S\) the roundings of \(2\sqrt{abN},m\) upward to the parity of \(a+b\).
+The vertex rule requires \(M_H\le S_0+h\), the closed moving rule requires
+\(M_H\le S+h\), and the original moving rule requires \(M_H<S+h+2\), or
+equivalently \(K=\max(0,1+\floor{(M_H-S)/2})\le L\). The filter requires
+\(\chi_\ell(Nab)=-1\) for every prime \(\ell\) dividing the squarefree modulus
+\(W\) coprime to \(N\), with all prime factors at least \(5\). For \(W=1\) the
+condition is vacuous. The short cap is \(T_0=\ceil{2(2N)^{1/4}/\sqrt h}+2\).
+
+\setcounter{theorem}{11}
+\setcounter{equation}{12}
+\appendix
+\section{Geometric scope and caveats}\label{ap:geometria}
+
+\subsection{Two width laws}
+
+\begin{proposition}[Adaptive height, B1]
+If \(c_0\ge1\) and \(Y=\ceil{c_0N^{1/3}}\ge2\), all real numbers in
+\([X,\sqrt2 X]\) are covered by primitive pairs with \(k=uv\le Y\) when a
+height excess of \(N^{1/6}/(2c_0\sqrt k)\) is allowed.
+\end{proposition}
+\begin{proof}
+Set \(Q=\floor{\sqrt{Y/2}}\). Among the \(Q+1\) points \(j\alpha\bmod1\),
+\(0\le j\le Q\), either two coincide or some circular gap has length at most
+\(1/(Q+1)\). Subtracting indices and reducing the fraction yields
+\(1\le v\le Q\), \(|v\alpha-u|\le1/(Q+1)\), and \(v\le u\le2v\). Hence
+\(k\le2Q^2\le Y\). By the AM--GM inequality in (1),
+\[
+ D_{u,v}(z)\sqrt k\le\frac{X}{4\alpha}|v\alpha-u|^2
+ \le\frac{X}{2Y}\le\frac{N^{1/6}}{2c_0}.
+\]
+\end{proof}
+For fixed \(c_0\), a scalar scan of discriminants ordered by product \(k\)
+performs \(O(\sum_{k\le Y}(1+N^{1/6}/\sqrt k))=O(N^{1/3})\) tests. Here each
+discriminant depends only on \(k,N\), and the layer. This count uses a constant
+number of \(O(\log N)\)-bit registers and does not include materializing the
+union of all intervals.
+
+\begin{proposition}[Fixed width, R4]
+Fix an integer \(w_0\ge1\), \(0<c_0<1/2\), and \(uv\le\floor{N^{1/3}}\).
+Suppose that reaching \(x\) requires \(vx+uN/x<2\sqrt{uvN}+w_0\). For
+sufficiently large \(N\), in the region \(x=X+t\) with
+\(0\le t\le c_0N^{1/3}\), only the primitive pair \((1,1)\) can reach any
+point, and it reaches only \(t=O_{w_0}(N^{1/4})\).
+\end{proposition}
+\begin{proof}
+With \(y=N/x\), the difference of squares requires
+\(|vx-uy|^2<4w_0\sqrt{uvN}+w_0^2=O_{w_0}(N^{2/3})\). If \(v>u\), we have
+\(vx-uy\ge X\). If \(u>v\), then \(v\le N^{1/6}\), \(y\ge X-t\), and
+\(x-y\le2t\), so \(uy-vx\ge(1-2c_0)X-c_0N^{1/3}\). Both alternatives are
+impossible for large \(N\). For \(u=v=1\), we are left with
+\(t^2/(X+t)<w_0\), as claimed.
+\end{proof}
+The remainder contains order \(N^{1/3}\) integers. On it, the quotient plateau
+\(d=\floor{N/x}\asymp X\) has real length \(N/(d(d+1))=O(1)\). Traversing it
+by plateaus can cost order \(N^{1/3}\) visits. The 128-bit test of the antecedent,
+reproduced in the supplement, uses \(w_0=64\) before parity. In the first
+\(10^{12}\) integers above \(X\) for that instance, the exact computation
+leaves \(970\,234\,381\,317\) uncovered positions, distributed across
+\(970\,234\,310\,048\) plateaus (\finito). This cutoff on \(uv\) is not the
+cap on \(v\) of Theorem~3.
+
+\subsection{Safe start and plateaus, R3 and R6}
+
+For \(N=pq\) with odd primes \(p\le q\), \(A\le q\le B\), and
+\(S^*=vq+up\), the identity
+\[
+ A(H_{u,v}(A)-S^*)=(q-A)(up-vA)=E
+\]
+shows that starting at \(\ceil{H(A)}\) misses \(S^*\) precisely when \(E>0\).
+Starting at \(\floor{H(A)}\), even taking the maximum with a base not exceeding
+\(S^*\), misses the layer precisely when \(E\ge A\). By the sign of the
+derivative, it is safe to use the ceiling of
+\[
+ \min_{[A,B]} H =
+ \begin{cases}
+ H(A)& vA^2\ge uN,\\
+ H(B)& vB^2\le uN,\\
+ 2\sqrt{uvN}&\text{otherwise}.
+ \end{cases}
+\]
+The ceiling of the discrete minimum is also safe. Any subsequent filter must
+preserve the residue class of \(S^*\). For \(N=77\), \(p=7,q=11,A=10\), and
+\((u,v)=(3,2)\), we have \(E=1\) and \(S^*=43\): the ceiling \(44\) misses the
+layer, whereas the floor \(43\) preserves it.
+
+On the plateau \(d=\floor{N/A}>0\), any divisor \(z\) must satisfy \(N/z=d\).
+Test whether \(d\mid N\) and whether \(N/d\) belongs to the range before
+advancing beyond \(\floor{N/d}\). For \(N=77,A=10\), jumping to \(12\) without
+testing \(d=7\) misses \(11\). The structure of floor quotients
+is contextualized in \cite{R43}.
+
+\subsection{Determinants and direction, B5 and B6}
+
+Between \(a_1/b_1<a_2/b_2\) with \(a_2b_1-a_1b_2=1\), inverting the unimodular
+matrix uniquely yields
+\[
+ (u,v)=m(a_1,b_1)+n(a_2,b_2),\quad
+ m=a_2v-b_2u,\qquad n=b_1u-a_1v.
+\]
+For a reduced interior fraction \(x=u/v\), \(m,n\) are coprime positive
+integers, and \(v=n/[b_1(x-a_1/b_1)]\), with a symmetric expression on the
+right. The abscissa here is \(x\), which in general differs from \(\alpha\).
+For an integer \(n\ge1\) and \(b>0\), the Ford circle of radius
+\(r=1/(2v^2)\) at \(u/v\) is externally tangent to the horocycle of radius
+\(R_n=n^2/(2b^2)\) at \(a/b\) if and only if \((u/v-a/b)^2=4rR_n\), i.e.,
+\(|bu-av|=n\). The determinant is invariant under the simultaneous action of
+\(\mathrm{SL}_2(\Z)\). This is the specialization of \cite[Proposition 6.2]{R24}
+upon rescaling \((a,b)\) by \(1/n\).
+
+Counting \([a_0]\) as level \(1\), the first non-terminal convergent lies below
+\(\alpha\). Since the determinant alternates and each positive tail lies
+between consecutive convergents, non-terminal even levels lie above \(\alpha\).
+Their center lies ahead in the increasing direction. Equality \(uN=vz^2\)
+identifies the terminal convergent; its center coincides with the cursor
+regardless of level parity, and it receives a separate class. For squarefree
+\(N\) and \(z\le\sqrt{RN}\), the reduced denominator of \(\alpha\) satisfies
+\[
+ \frac N{\mdc(N,z^2)}=\frac N{\mdc(N,z)}
+ \ge\frac Nz\ge\sqrt{N/R}.
+\]
+If the cap is smaller, the terminal convergent cannot be selected. At 58 bits,
+\(R=2\), and \(h\ge2\), we have
+\(T_0\le 2\sqrt[4]{2N}/\sqrt2+3<2^{17}<\sqrt{N/2}\). Hence three omitted
+terminal convergents cannot explain a discrepancy of three \emph{under these
+hypotheses}. Setting \(x=u/v\), \(\eta=v\sqrt\alpha/V\), and
+\(\kappa=v^2|\alpha-x|\), (1) gives
+\[
+ D_{u,v}(z)/h=\frac{\kappa^2}{\eta^3(1+\sqrt{x/\alpha})^2}.
+\]
+This identity does not determine the distribution of \(\eta\). For
+\(N=52\,700\,729\,428\,938\,169\), an earlier consolidated report gives, for \(L=129\) and
+\(513\), even-level proportions of \(84.2\%\) and \(84.6\%\) in the increasing
+direction and \(17.1\%\) and \(18.4\%\) in the decreasing direction. The check
+\texttt{geometria.py} reproduced these percentages, breaking ties in reach
+(after trimming to the domain) by smallest denominator and then largest
+numerator. These are finite observations.
+
+\paragraph{Which 58-bit panel is reproducible?}
+The historical panel, Fig.~3, displays percentages. The prose accompanying the panel records \(16\,875\) as the sum of subtotals and \(16\,878\) as the
+stated total. The original list, \(N,L\), and the per-cell aggregation rule are
+missing. Not even the percentage \(83.95\%\) resolves the
+ambiguity. Suppose further that a single bipartition yields \(83.9\%\) and
+\(16.1\%\) in the captured image, under round-to-nearest. For \(p\) even
+blocks out of \(B\), this simultaneously requires \(83.945<100p/B<83.950\),
+with no ties possible at these denominators. Two solutions remain,
+\((p,B-p)=(14\,166,2\,709)\) or \((14\,169,2\,709)\), respectively. Only under
+that hypothesis would the entire difference fall on the even blocks. Records
+are lacking to choose between the two solutions or confirm the hypothesis.
+
+For the first 58-bit check, fix
+\(N=199\,887\,798\,178\,694\,803\), \(R=2\), \(L=9\), \(h=16\),
+\(T_0=12\,575\), and \(W=1\). Traverse all of
+\([447\,088\,133,632\,278\,100]\cap\Z\) in the increasing direction, on the
+cell \([1,2]\) of \(\alpha\), without stopping at a factor. Use the vertex
+origin, simple parity, ordinary convergents of the usual expansion, starting
+level \(1\), largest reach after trimming, and the tie-breaker above. The next
+cursor is the right endpoint plus one. Both endpoints of the sector are
+counted. This gives \(17\,223\) blocks, \(14\,431\) even and \(2\,792\) odd.
+It is a distinct run.
+
+The next 58-bit check uses the same \(N\), sector, and tie-breaker, with
+\(L=33\) and \(h=64\) for the cap \(T_0=6\,289\) and for the scaling of
+\(\eta\). In each block, \(S_0\) is the smallest integer at least
+\(2\sqrt{uvN}\) congruent to \(v+uN\bmod s\). The upper bound becomes
+\(S_0+s(L-1)\). With \(s=2\), there were \(5\,905\) even blocks out of
+\(7\,055\). With \(s=\mdc(24,2(v+uN))\), there were \(3\,139\) out of
+\(4\,155\). None of the three 58-bit checks selected a terminal convergent.
+
+In \texttt{painel.py} we sort the cubes \(\eta^3=(vz)^3h/N^2\) using the entry
+cursor of each block, including boundary tangents. The lists have odd length.
+With \(h=64\) fixed in the scaling of both \(L=33\) series, the cube root of
+the middle entry reproduces to twelve decimal places the recorded medians, \(0.685733998356\) and \(0.605487192616\). Using the local height
+\(s(L-1)\) in scaling the second series would give \(0.830609708567\). These
+are finite comparisons of normalizations; agreement of aggregates does not
+uniquely identify the historical algorithm, and there is no proof of a
+universal median.
+
+\section{Certifying layers via collisions}\label{ap:alg}
+
+\subsection{Collision, global equality, and pre-test, B4, M1, and M5}
+
+\begin{proposition}\label{prop:colisao}
+Suppose \(N\) is an odd semiprime, \(z\mid N\) lies in the range, \(d=N/z\)
+is prime, and \(g\) is a unit modulo \(N\). If the range uses \((a,b)\),
+starting height \(S\), and \(K\) parity layers, set \(\beta=g^2\),
+\(x=g^{bN+a-S}\bmod N\), and \(P_K(T)=\prod_{r=0}^{K-1}(T-\beta^r)\). Then
+\(x\equiv\beta^r\pmod d\) for some \(0\le r<K\).
+\end{proposition}
+\begin{proof}
+Parity and the range ensure \(bz+ad=S+2r\) for some valid index \(r\). Since
+\(bN+a-(bz+ad)=(d-1)(bz-a)\), the conclusion follows from Fermat's little
+theorem. At the vertex, use \(S=S_0,K=L\).
+\end{proof}
+Thus \(K=0\) or \(\mdc(P_K(x),N)=1\) excludes such divisors. Evaluating \(P_L\)
+with \(L\ge K\) may introduce spurious coincidences; upon recovery one must
+verify \(r<K\).
+
+For the dense list \(0,\ldots,L-1\), suppose \(2L<N-1\) and
+\(\ordem_N(g)>2L\), or first handle the factor returned by the method of
+\cite{R05}. Then \(\ordem_N(\beta)>L\). The same order bound need not hold
+modulo each prime divisor. To verify it to the required extent, form
+\(U=\prod_{j=1}^{L-1}(\beta^j-1)\). A unit \(\gcd\) with \(N\) guarantees
+\(\ordem_p(\beta)\ge L\) for every prime \(p\mid N\). This inequality suffices
+to separate the indices \(0,\ldots,L-1\), without requiring the strict
+inequality of the global preparation. A proper \(\gcd\) yields a factor. If the
+\(\gcd\) is \(N\), set \(s=\ceil{\sqrt{L-1}}\) and
+\(F(T)=\prod_{i=1}^s(T-\beta^{-i})\). The identity
+\[
+ F(\beta^{ts})=\beta^{-s(s+1)/2}
+               \prod_{i=1}^s(\beta^{ts+i}-1)
+\]
+groups the full blocks starting from \(t=0\); handle the tail individually. Any
+subproduct with a proper \(\gcd\) suffices. If a subproduct has \(\gcd\) equal
+to \(N\), test its individual factors: none is zero modulo \(N\) by the global
+order, so some factor yields a proper divisor. Under fast exact polynomial
+arithmetic, this pre-test costs \(\widetilde O(\sqrt L)\) ring operations using
+the geometric evaluation of \cite{R03}.
+
+Once local injectivity is certified, first handle \(x=\beta^r\) modulo \(N\).
+For a valid index, test whether \(\Delta=(S+2r)^2-4abN\) is a non-negative
+square and whether either sign in \((S+2r\pm\sqrt\Delta)/(2b)\) yields an
+integer proper divisor. If both signs fail or if \(K\le r<L\), the block does
+not contain the sought representation. Indeed, for a true index \(i<K\) we would
+have \(\beta^i\equiv\beta^r\pmod d\), which by injectivity implies \(i=r\).
+Global uniqueness of a square discriminant is not needed: for
+\(N=209,(a,b)=(2,1)\), layers \(41\) and \(49\) yield \(3^2\) and \(27^2\),
+respectively. Once global equalities are removed, at the first
+point with \(\gcd\) equal to \(N\) a scan of the leaves finds a proper divisor,
+since no difference vanishes modulo \(N\); this full scan is needed at most
+once.
+
+\paragraph{Integration sketch, with external dependencies.}
+For balanced semiprimes with distinct factors, the unrestricted upper list with
+\(L\asymp N^{1/5}\) has \(O_R(N^{1/5})\) elements and requires only
+polylogarithmic bit-work per geometric query. Together with high-order element
+generation, fast exact multiplication, and product/remainder trees from
+\cite{R03,R05}, the preparation, leaf sorting, exponentiations, and batch
+evaluation achieve the known bit-complexity bound \(\widetilde O_R(N^{1/5})\).
+The local suite checks the identities and recovery cases; it neither implements
+nor experimentally benchmarks the complexity of the external fast routines.
+
+\subsection{The largest progression step, M2}
+
+\begin{proposition}
+If \(\mdc(N,M)=1\) and \(\mdc(a,b)=1\), the largest divisor \(s\mid M\) for
+which \(bx+aNx^{-1}\) is constant modulo \(s\) over all units modulo \(M\) is
+\(\mdc(M,24,2(b+aN))\).
+\end{proposition}
+\begin{proof}
+Comparing \(x=1,-1\) forces \(s\mid 2(b+aN)\). Constancy is equivalent to
+\((x-1)(bx-aN)\equiv0\pmod s\) for every unit. By the Chinese Remainder Theorem
+we may vary each local component independently. Modulo a prime \(\ell\ge5\),
+the nonzero polynomial of degree at most two cannot vanish on all \(\ell-1\)
+units. Modulo \(9\), taking \(2,5\) gives \(2b\equiv5b\equiv aN\), forcing
+\(3\mid a,b\). Modulo \(16\), taking \(3,5\) gives \(3b\equiv aN\pmod8\) and
+\(5b\equiv aN\pmod4\), forcing \(2\mid a,b\). Hence \(s\mid24\). Conversely,
+all units are self-inverse modulo every divisor of \(24\), since odd squares
+are \(1\bmod8\) and unit squares are \(1\bmod3\). There remains
+\(s\mid(b+aN)(x-1)\), which follows from the condition on \(2(b+aN)\) if \(s\)
+is odd and from the parity of \(x\) if \(s\) is even.
+\end{proof}
+For \(M=24\) and \(\mdc(N,6)=1\), the possible steps are \(2,4,6,8,12,24\).
+Align \(S_0\equiv b+aN\pmod s\) starting from the vertex. Multiplying the
+identity of Proposition~\ref{prop:colisao} by \(24/s\), now with layer
+\(S_0+sr\), gives the evaluation point \(g^{(24/s)(bN+a-S_0)}\) and common
+leaves of base \(g^{24}\). The injectivity check must be repeated in this base,
+since \(\ordem_N(g^{24})=\ordem_N(g)/\mdc(24,\ordem_N(g))\). For example, if
+\(24L<N-1\), it suffices to prepare global order greater than \(24L\) and apply
+the local pre-test to the new base. The height becomes \(s(L-1)\). This
+statement treats only a single residue class per tangent.
+
+\subsection{Transposed and sliced products, M6}
+
+For given points \(x_1,\ldots,x_J\) in \(\Z/N\Z\), let
+\(F(T)=\prod_j(T-x_j)\). Interchanging the two products and negating each
+factor gives
+\[
+ \prod_jP_L(x_j)=(-1)^{JL}\prod_{r=0}^{L-1}F(\beta^r).
+\]
+Write \(L=dk+s\) with \(0\le s<d\) and \(\beta\) invertible. For \(r=dt+i\),
+factor out \(\beta^{dt}\) from each difference. Setting
+\(y_{j,t}=x_j\beta^{-dt}\), we obtain
+\[
+ \prod_jP_L(x_j)=\beta^{J(d^2 k(k-1)/2+dks)}
+ \left(\prod_{j=1}^J\prod_{t=0}^{k-1}P_d(y_{j,t})\right)
+ \prod_{j=1}^J P_s(y_{j,k}).
+\]
+The empty product equals \(1\). One stores \(j,t,i\) to recover the original
+index \(r=dt+i\), with \(0\le i<d\) if \(t<k\) and \(0\le i<s\) if \(t=k\). In
+the tail, \(s\) differences per point each contribute \(\beta^{dk}\),
+explaining \(Jdks\). When \(s=0\) there are no tail indices. Swapping the
+tangents of a range is a separate operation.
+
+\paragraph{Algebraic cost sketch.}
+Under nearly linear exact polynomial multiplication, the product tree of \(Jk\)
+points and multipoint evaluation at the \(d\) terms of the geometric
+progression cost \(\widetilde O(Jk+d)\) ring operations \cite{R03}. Evaluation
+uses \(ir=\binom{i+r}{2}-\binom i2-\binom r2\) to write the values of a
+polynomial at powers of \(\beta\) as a convolution, multiplying only by powers
+of units. The tail costs \(\widetilde O(J+s)\). For \(J\le L\), take
+\(d\asymp\sqrt{JL}\). If the degrees \(L_j\) are powers of two, choose a dyadic
+\(d\). Degrees at least \(d\) are divisible by \(d\), and the distinct smaller
+degrees sum to less than \(2d\). Grouping by degree then costs
+\(\widetilde O(J+d+\sum_j L_j/d)\), or \(\widetilde O(J+\sqrt{\sum_jL_j})\)
+at balance. This assumes the points are available and excludes locating a
+factor.
+
+\paragraph{Transcription check.}
+The prose of the earlier experiment note, §2, and its CSV disagree for
+\(L=16\,384\). For \(N=986\,974\,594\,952\,054\,003\,728\,453\),
+\(g=2,\ \beta=4,\ J=8,\ d=256\), we reconstructed the points of the first fan
+of eight consecutive blocks with constant \(a-b\in\{1,-1\}\) in the increasing
+upper walk, starting at zero-based index \(1\). The direct,
+transposed, and sliced evaluations all yielded
+\(17\,226\,431\,590\,302\,767\,014\,818\), with \(\gcd\) equal to \(1\),
+matching the CSV. The prose records \(17\,226\,431\,590\,302\,767\,018\), a
+value that was not reproduced. The point list and the other rows of that CSV
+appear in the output of \texttt{algebra.py} (\finito). That script also
+reproduces the \(22\,925\) earlier step tests and the \(15\,753\) earlier
+injectivity checks, with \(317\) descents to leaves. In the latter test, screening
+requires only \(\beta^j\not\equiv1\pmod N\) for \(1\le j<L\); it does not run
+the base-generation algorithm of \cite{R05}. Historical timings do not enter the
+geometric argument.
+
+\section{Certificates and computational checks}
+
+\subsection{Coverings of the 56-bit lower sector}
+
+\paragraph{Scope.}
+The preceding propositions do not depend on the computations below. Every
+numerical result in this section is a \finito. The reproduction package
+collects the inputs, standard-library Python routines, cryptographic file
+hashes, and outputs. Decision operations use integer division, integer square
+roots, cross-products, and modular arithmetic. An extension test must rule out
+\emph{all} permitted pairs on the enlarged interval; re-testing only the
+recorded tangent would be insufficient.
+
+In the earlier covering data and notes, the benchmark instance is
+\[
+ N_{56}=52\,940\,715\,996\,878\,791
+ =212\,064\,011\cdot249\,644\,981.
+\]
+For \(L=33\) and \(h=64\), the lower domain is
+\([162\,697\,136,230\,088\,496]\cap\Z\), with \(67\,391\,361\) integers and
+\(\teto=4\,512\). Table~\ref{tab:contagens} reproduces the six original rows;
+the two control rows added to the paper are treated in Section~C.3.
+
+\begin{table}[ht]
+\centering\small
+\caption{Origin, restriction, and objective for \(N_{56}\). Here \(E\) counts
+exceptions and \(B\) counts blocks. The lexicographic minimum minimizes \(E\)
+first.}
+\label{tab:contagens}
+\begin{tabular}{@{}llrlr@{}}
+\toprule
+Origin & \(W\) & Cap & Objective & Result\\
+\midrule
+Vertex & 1 & \(4\,512\) & minimum of \(B\) & \(3\,735\)\\
+Vertex & 35 & \(4\,512\) & minimum of \((E,B)\) & \((46,7\,821)\)\\
+Vertex & 35 & \(871\,804\) & realization with \(E=0\) & \(8\,868\)\\
+Vertex & 35 & \(871\,804\) & minimum of \(B\) with \(E=0\) & \(8\,342\)\\
+Moving & 1 & \(4\,512\) & minimum of \(B\) & \(3\,603\)\\
+Moving & 35 & \(4\,512\) & minimum of \(B\) with \(E=0\) & \(8\,608\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Moving origin, M7.}
+The verifier \texttt{movel.py} traverses in decreasing order the \(12\,211\)
+rows of both modalities. It checks vertices, discrete extrema, \(S,K\),
+contiguity, denominator cap, primitivity, and both characters where required.
+For every row \([A,B]\) with \(A>\min I_-\), it rules out \([A-1,B]\) via
+Proposition~5. On terminal rows it checks the boundary. The exchange argument
+turns these checks into certificates of minimality under the hypotheses of the
+table. A second implementation, \texttt{extensoes.py}, scanned all \(4\,512\)
+denominators without midpoint pruning on each of the \(12\,209\) internal
+extensions. After endpoint bounds, primitivity, and the filter, the top-down
+test of §2 of the paper ruled out \(57\,385\) unrestricted and \(39\,774\)
+filtered candidates, with repetition. The positive check also recovered the two
+final ranges, which have no extension inside the domain.
+
+The unrestricted grid of Proposition~7 uses, on the same side, \(14\,297\)
+ranges with at most \(21\) layers. The grid realizes the
+asymptotic order without seeking the minimum.
+
+\paragraph{Fixed origin.}
+The verification in \texttt{vertice.py} can be audited without the program that
+found the coverings. To list all pairs covering an integer \(z\), scan \(v\) up
+to the cap. By (11),
+\[
+ |vz^2-uN|\le 2z\ceil{\sqrt{v(h+2)z}}+(h+2)z.
+\]
+Scan the resulting integer range of \(u\), test primitivity, and apply (3). In
+the unrestricted case, always advance to the farthest endpoint. For \(W=35\),
+the associated exception data provide \(46\) points. None admits a
+filtered tangent, and no block contains two of them. At each point, one
+exceptional interval contains all others serving that point after trimming to
+the domain. Thus every solution with \(46\) exceptions may use precisely these
+representatives by substitution. The maximal extension among them and all
+filtered blocks, verified in the supplement, yields \(7\,821\) blocks. The
+witness for the cap is \(z=230\,088\,496\): no admissible pair covers it up to
+\(871\,803\), while \(871\,803/871\,804\) covers it, and an earlier certificate provides a
+full covering with \(8\,868\) blocks. Under the same cap and with zero
+exceptions, the certificate below reduces the total by \(526\) and establishes
+the minimum \(8\,342\). The general joint optimization problem is treated
+separately in the Article~5 dossier.
+
+\paragraph{Certifying the block count at the critical cap.}
+In a descending walk, mark the largest integer still uncovered and choose the
+admissible block reaching farthest to the left. Every subsequent mark lies
+strictly to the left of every block covering the current mark. To check the
+result without trusting the search, it suffices to exhibit a covering of \(k\)
+blocks and \(k\) strictly ordered marks with no admissible block covering two
+consecutive marks. Any interval containing two marks would contain two
+consecutive ones, so every covering costs at least \(k\).
+
+For marks \(y<z\), set \(w=z-y\) and \(G=h+2\). If the same vertex block covers
+both, each lies within distance less than \(\sqrt{Gz/v}\) of the center, and
+their height difference has modulus less than \(G\). Hence
+\[
+ v\le\floor{\frac{4Gz-1}{w^2}},\qquad
+ |vyz-uN|\le\floor{\frac{Gyz-1}{w}} .
+\]
+Intersect the first bound with the cap and enumerate the numerators from the
+second. For each primitive filtered pair, it suffices to test the two integer
+sublevels. These necessary bounds make local exclusion far smaller than
+scanning the entire cap, and are independent of the method used to find the
+list.
+
+In \texttt{minimo\_teto.csv}, each row contains \(z,u,v,S_0\). The block must
+cover from \(y+1\) to \(z\), where \(y\) is the next mark or, in the last row,
+\(\min I_- -1\). Convexity reduces the positive proof to the endpoints. Across
+the \(8\,341\) consecutive mark pairs, \texttt{teto\_critico.py} examined
+\(14\,598\,477\) denominators and tested \(78\,712\) filtered primitive pairs
+(with repetitions), finding no pair covered by the same block. The \(8\,342\)
+rows prove both inequalities for the minimum on this instance. The exclusion
+above does not rely on the convergents used during the search.
+
+To reproduce the search, group \(v\) into dyadic ranges with upper endpoint
+\(D\). By (11), set \(E=\floor{\sqrt{4DGz^3}}+Gz\), so that \(|vz^2-uN|\le E\).
+For any reduced fraction \(a/b\) near \(z^2/N\),
+\[
+ |bu-av|N\le bE+D|bz^2-aN|.
+\]
+For fixed \(j=bu-av\), scan \(av\equiv-j\pmod b\) in the range and reconstruct
+\(u\). For \(j=0\) only the primitive pair \((a,b)\) is relevant. Once we have
+already reached \(y+1\), improving requires covering both \(y\) and \(z\), so
+the first bound above narrows the remainder of the search. The primary
+tie-breaker favors smaller \(v\), and the secondary tie-breaker favors smaller
+\(u\).
+
+\paragraph{Boundary effect.}
+The earlier lower trace under cap \(4\,512\) has \(8\,360\) blocks. Regrouping
+only whole blocks yields \(4\,566\) unrestricted queries, or \(8\,210\) when
+preserving the \(46\) exceptions in isolation and enforcing the filter on all
+other packets. The new origin is visible in one of the
+ten-block packets, from \(229\,916\,840\) to \(229\,965\,319\). For \(1/1\),
+the first vertex layer is \(460\,176\,994\). On the packet, the \(31\) even
+layers from \(460\,177\,060\) to \(460\,177\,120\) suffice. With \(g=2\) we
+obtain \(x=52\,641\,482\,261\,707\,153\) and \(\mdc(P_{31}(x),N_{56})=1\), in
+the notation of Appendix~\ref{ap:alg}. This rules out divisors with prime
+cofactor in that stretch. Figure~\ref{fig:pacote} illustrates the boundary that
+becomes unnecessary for the choice of tangent.
+
+\input{figuras/pacote.tex}
+
+\paragraph{Filter and denominators.}
+The script \texttt{filtro.py} reconstructs the obstruction of §5 of the earlier anchors note,
+at \(z=205\,797\,407\). Under cap \(4\,512\), only \(4/5\) covers this integer
+at the vertex. The first admissible substitutes, ordered by denominator, are
+\(38\,987/48\,734\) for \(W=5\) and \(39\,103/48\,879\) for \(W=35\). In the
+moving modality, the same script tests both B\'ezout signs and covers both grids
+by bands with the new tangent while respecting the short cap.
+
+\subsection{Independent boundary checks}
+
+The script \texttt{bordas.py} compares the endpoints of \(9\,386\) windows with
+the heights at all points; in \(87\) of them the maximum is exactly the first
+excess layer. For every odd non-square integer between \(65\) and \(515\),
+every permitted even height, both sides, and both directions, the \(1\,384\)
+grids contain \(870\) truncated endings and \(526\) singleton ranges
+(overlapping categories). The tests cover all three signs of the secant,
+terminal convergents, empty branches, tied minima, and maxima on band
+dividers. For \(W=1,5,35\), the check tests both B\'ezout signs and examples on
+both sides of \(V^3=4C_W\) for the moving construction. Direct primitive
+counting in \([3/5,9/10]\) matches the M\"obius inversion of §5 across all
+\(256\) tests with \(\ell=5,7\) and integer \(1\le Y\le128\). These checks are
+finite.
+
+For inversion, \texttt{geometria.py} verifies the minima \((B_-,B_+)=(1,2)\) at
+\(N=713,L=2\) and \((2,1)\) at \(N=28\,321,L=9\).
+The uncapped search to cover \(z<y\) simultaneously is finite, since (1) forces
+\(v(y-z)^2\le4(h+2)y\). If no single-block tangent covers both endpoints,
+exhibiting a two-block partition certifies the minimum two. For an isolated
+point, its own center always works.
+
+The same script compares the choice of starting height against the earlier census and the earlier trace. For primes \(7\le p<q\le79\) with
+\(q<2p\), primitive pairs \(1\le v\le5,\ v\le u\le2v\), and all
+\(\ceil{\sqrt N}\le A\le q\le B\le\floor{\sqrt{2N}}\), there are \(76\,197\)
+cases. The ceiling at the cursor misses the layer in \(47\,549\) cases, the
+bounded floor in \(37\,793\), and the per-branch minimum in none. The plateau
+check across \(1\,652\) cursors includes \(88\) divisors strictly ahead. Among
+\(3\,444\) archived blocks, \(128\) contain the larger factor; both cursor
+rules would miss the layer in \(57\) of them. This is a local counterfactual
+and does not certify an integrated binary.
+
+\subsection{Joint verification and boundary control}
+
+The directory \texttt{certificados-v20261216} contains its own data, index, and
+reference outputs. In the paper tree, it resides in \texttt{verificacao/}; in
+the distribution copy, at the root. Running \texttt{python3 -B todos.py} checks
+the hashes, executes \texttt{parecer\_20261216.py} and \texttt{verificar.py},
+and compares the outputs. The historical suite is separate. Reproducing the
+computations of Sections~A and~B and the checks of Sections~C.1 and~C.2 uses
+\texttt{verificacao/reproduzir.py} (or \texttt{codigo/reproduzir.py} in the
+distribution copy).
+
+\paragraph{Which data prove what?}
+In \texttt{dados/} of the package, the right endpoints of the descending
+coverings in \texttt{fixa.csv}, \texttt{movel.csv},
+\texttt{movel\_fechada.csv}, and \texttt{minimo\_teto.csv} serve as marks.
+Where no left-endpoint column is present, it is the next mark plus one, or the
+first position of the sector at termination. The file \texttt{testemunhas.csv}
+determines the representatives of the \(46\) exceptions. Enumerating at each
+point via the difference of squares recovers \(278\) options in total, all
+rejected by the filter. The maximal interval in each list contains only one
+witness. Any solution with \(46\) exceptions uses one at each point and may
+replace it with the corresponding maximum. Only after this reduction is it
+valid to exclude pairs using the representatives together with all admissible
+pairs. The trace in \texttt{vertice.csv} serves as a sufficiency check.
+
+\paragraph{Exact decision for the closed moving rule.}
+With \(U=\lceil M_H\rceil_{a+b}\), the test \(M_H\le S+h\) is equivalent to
+\(S\ge U-h\), or \(m>U-h-2\); equality in the latter test fails. When trimming
+a range, the maximum does not increase and \(S\) does not decrease. For a pair
+of marks \(y<z\), set \(w=z-y\) and \(G=h+2\). A feasible tangent has
+\(M_H-m<G\). The secant and the chord--quadratic difference at the midpoint give
+\[
+ w|byz-aN|<Gyz,\qquad b\floor{w^2/4}<G\floor{(y+z)/2}.
+\]
+The second bound does not prune denominators when \(w=1\). Among the remaining
+primitive pairs below the cap, test the filter and the positivity of
+\(bx^2-(U-G)x+aN\) at the integers adjacent to the axis, projected onto
+\([y,z]\). For the original moving rule, take \(G=h+4\) and let \(U\) be the
+smallest integer of the prescribed parity \emph{strictly} above the maximum.
+The positive check of the coverings independently uses the integers adjacent to
+\(\sqrt{aN/b}\) and the endpoints. Thus the exclusion may change tangents and
+is independent of the program that generated the trace.
+
+\paragraph{Search and finite result.}
+In \texttt{gerar.py}, descending with cursor \(z\), start with a width trimmed
+to the domain. While no feasible tangent exists, halve the width taking the
+floor. In the singleton case, \(b=1\) and an admissible residue class of \(a\)
+suffice. At the first feasible width, any improving extension contains the
+starting range. For each feasible pair, find by bisection the smallest possible
+left endpoint; choose the smallest overall and step one unit to the left. The
+independent verifier ruled out \(3\,678\) and \(8\,800\) consecutive mark pairs
+for \(W=1,35\), respectively. Together with the coverings of \(3\,679\) and
+\(8\,801\) blocks, this certifies both minima of the closed moving rule for
+\(N_{56},L=33,T_0=4\,512\), with zero exceptions.
+
+\section{Dependencies}\label{sec:deps}
+
+This note makes no claim of bibliographic priority over the geometric
+constructions, filters, or external results used.
+
+\paragraph{Correspondence with the paper.}
+Definition~1 and §2 correspond to the oracle of M5. Theorem~2 combines M8
+(lower bound and grid) and M9 (filtered swap). Theorem~3 combines B2 (selector)
+and H1 (obstruction and construction). Proposition~9 corresponds to B3. The
+moving comparison of §6 is M7, and the minimum under the enlarged cap
+corresponds to H4. The general-\(R\) case in §5.2 comes from p.~5 of the earlier certificates note,
+and the discrete proof in §3.1 develops §3 of the earlier experiment note. The passage to
+positive measure comes from §4.1 of the project's second bibliographic report,
+prior to the two external reviews of the paper. The first external review of
+December 16, 2026 supplied the \(N=617\) examples and motivated the boundary
+control of Section~C.3. The second motivated the distinction in Proposition~11
+between two denominator intervals at scale \(V^{3/4}\).
+
+\paragraph{Antecedents within the project.}
+Earlier project notes supply the antecedent of fixed width and the loss
+criterion, the convergent construction, reciprocity, and the geometric
+interpretations, the vertex obstruction and the hybrid construction, and the
+moving origin, the layer step, and the pre-test. An earlier inclusive version
+underlies the oracle, the grid, and the filtered reduction. Here we make
+explicit both grids, the treatment of denominator \(1\), the charging of
+subdivisions, and the boundary cases. The phase-integration documents, other
+internal texts of that chain, and the results of Schmidt and of Matom\"aki,
+Shao, Tao, and Ter\"av\"ainen are not hypotheses of any argument in this note.
+
+\paragraph{Geometry and filters.}
+Lehman \cite[§3, pp.~638--639]{R01} already ordered primitive fractions with a
+product cutoff and used mediants for dissection into closed intervals; the
+height of a combination of factors enters in §4. The time--space tradeoff is
+due to Hittmeir \cite{R02}. Local variation of cofactor combinations and
+search sharing appear in \cite{R03,R04,R06}. The question here is the minimum
+over dense coverings of \emph{all} integers and how this problem changes when
+the origin moves. Modular images are treated in \cite{R07,R08}. The Chinese
+Remainder Theorem is used in its standard form \cite{R46}. Statistics of Farey
+gaps under divisibility constraints \cite{R18,R19} measure different
+observables from the exception count (2). The exchange argument for interval
+coverings is elementary; for classical integrality in the weighted case, see
+\cite{R15}. References \cite{R20,R23,R24} situate one-sided approximation, Ford
+circles, and the horocycle interpretation.
+
+\paragraph{What transfers from the measure-theoretic antecedent.}
+In the report of Sean Ward and Maestro \cite{E01}, Lemma~3.1 uses curvature to
+bound the preimage of a height set of measure \(w\) by \(2\sqrt{wX/a}\) in
+\(J_R\), and Lemma~3.2 sums over distinct forms. The application in §3 shows
+why the novelty of B2 and M8 is only partial. Proposition~11.2 of that report
+classifies certain hits via convergents or intermediate fractions. The
+largest-reach rule among ordinary convergents at the first uncovered integer,
+its sum per anchor, and the \(AB/N\) grid are specific constructions studied
+here.
+
+Lemma~2.7 of \cite{E01} restricts forms by a congruence
+\(b\equiv\gamma a\pmod q\). In H2, from the growing-filter dossier, there is a
+union of classes. To make the difference explicit, consider only the lower
+sector of ratio \(2\) at the vertex. In this comparison, \(V\to\infty\) and we
+allow \(W=o(V)\) to vary with \(N\), keeping the conditions on primes,
+coprimality, and squarefreeness. Before primitivity, the filter retains
+\(\rho W^2\) classes, where \(\rho=2^{-\omega(W)}(\varphi(W)/W)^2\) and
+\(\omega(W)\) counts the prime factors of \(W\). One must sum over the classes;
+formally replacing \(q\) by \(1/\rho\) in Lemma~2.7 does not justify H2.
+
+Section~4.2 of the second bibliographic report gives the following adaptation.
+Eliminate repeated blocks. The passage of §3 gives measure \(\gg X\), unless
+\(B\gg X\), which already suffices since \(\rho\ge W^{-2}\) and \(X=hV^3\).
+Outside \(a\le b\le2a\) the derivative has modulus at least one; if those forms
+cover length \(\gg X\), then \(B\gg X/h=V^3\), which also suffices. Otherwise,
+Lemma~3.1 with \(w<h+2\) forces \(\sum a^{-1/2}\gg V^{3/2}\) over the remaining
+forms. Terms with \(a<W\) contribute \(O(W^{3/2})=o(V^{3/2})\), even without
+the filter. On \(A\le a<2A\) with \(A\ge W\), the rectangle \(b\le4A\) fits in
+\(O((A/W)^2)\) squares of side \(W\), giving \(O(\rho A^2)\) pairs. Summing
+dyadically up to \(A_0=\varepsilon V\rho^{-2/3}\) contributes
+\(O(\rho A_0^{3/2})\). Fixing small \(\varepsilon>0\) leaves
+\(B/\sqrt{A_0}\gg V^{3/2}\), or \(B\gg\rho^{-1/3}V^2\). This comparison
+explains the partial priority on H2; it neither extends M9 to growing moduli
+nor evaluates a layer-omission policy.
+
+For \(\ell\nmid Nuv\), the variable \(x=z/u\) in the units gives
+\(vz+uN/z=(uv)x+N/x\pmod\ell\). This is the image studied by St\u{a}nic\u{a},
+Mulder, and Hittmeir \cite{E04}, including for multiple targets. The local
+comparison does not count geometrically forced exceptions. The central
+candidate contribution is the H1/M9 contrast under the same cap, together with
+control of the sum of subdivisions after the swap. We attribute the
+measure-to-grid passage to the bibliographic report, without attributing the
+discrete statement to \cite{E01}.
+
+\paragraph{Collisions and cost.}
+The collision method, geometric evaluation, and general exponent-\(1/5\) bound
+have precedents in \cite{R02,R03}, refined in \cite{R04}. Preparation of a
+high-order base in \cite{R05} is modulo \(N\); local injectivity requires the
+additional test of Appendix~\ref{ap:alg}. Geometric products also appear in
+\cite{R12}. In this text only units are inverted. The property of units modulo
+\(24\) is classical \cite{R13}. We make no claim on the method of translating
+lists of forbidden residues. Our comparison includes translated quadratic
+images \cite{R09}, the second vector for trivial collisions \cite{R10}, and the
+proposed exponent-\(1/6\) algorithm for balanced semiprimes conditional on a
+hypothesis on divisors of a linear combination \cite{R11}. Comparison with
+\cite{R10,R11} is limited to their abstracts, and none of those estimates is
+used in the proofs. For \cite{R01} we checked the metadata and the dissection
+in an electronic reproduction containing transcription errors; the full
+original print edition, not checked during earlier preparation, is not required
+for the proof of B1.
+
+\section{Scope and resources}
+
+In the main theorems the filter is fixed. The constants in the swap and the
+enlarged cap may grow with \(W\). Full covering precedes any pre-selection of
+candidate factors. Restricting the grid, changing the cost objective, or using
+an implicit representation requires a different analysis. The optimal number of
+queries does not measure the time to find them. There is no proof here of
+universality for the depth distribution, of a speedup in complete
+factorization, or of bibliographic priority. Minimum searches with growing
+filters and the microscopic defects treated elsewhere do not enter the proofs
+of Theorems~2 and~3.
+
+\paragraph{Resources and AI assistance.}
+All algebraic and geometric deductions admit manual verification. The chord
+proof is independent of the covering programs. AI assistance (Codex) was used
+in source selection, bibliographic comparison, proof development and review,
+writing, and programming, including the \(8\,342\)-block certificate and the
+checks of Section~C.3. Text extraction, exact computations, table comparisons,
+and \LaTeX{} typesetting were performed locally. The verifiers use Python~3 and
+its standard library. Reproduction requires no AI.
+
+\bibliographystyle{numerico}
+\bibliography{referencias}
+\end{document}

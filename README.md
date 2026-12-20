@@ -11,12 +11,12 @@ The manuscript (English version) is in [manuscrito/main.pdf](manuscrito/main.pdf
 
 ## Contents
 
-- `manuscrito/`: `main.tex`, `main.bbl`, `main.pdf` (15 pages), `referencias.bib`, `numerico.bst`.
+- `manuscrito/`: `main.tex`, `main.bbl`, `main.pdf` (15 pages), `referencias.bib`, `numerico.bst`, and the supplement `suplemento.pdf` (12 pages) with its sources `suplemento.tex`, `suplemento.bbl` and `figuras/pacote.tex`.
 - `codigo/`: portable verification programs and reference outputs; see [codigo/README.md](codigo/README.md).
 - `certificados/`: finite certificates and reference outputs; see [certificados/README.md](certificados/README.md).
 - `dados/`: minimal data for the verification programs.
 
-Notes on this public copy: internal project locators were replaced in the copies of code, outputs and `dados/parametros.json` by neutral labels, without changing any computation. The internal provenance manifest is not distributed, and the `--origens` option of `integridade.py` (which depended on it) was removed from this copy. The supplement PDF is not included in this repository.
+Notes on this public copy: internal project locators were replaced in the copies of code, outputs and `dados/parametros.json` by neutral labels, without changing any computation. The internal provenance manifest is not distributed, and the `--origens` option of `integridade.py` (which depended on it) was removed from this copy. The supplement included here is the English version, without internal project locators.
 
 ## Reproduce the verifications
 
@@ -42,7 +42,8 @@ The checks are finite verifications. They do not replace checking the proofs.
 
 ```sh
 cd manuscrito
-pdflatex -no-shell-escape main.tex   # run three times in total; main.bbl is included with the sources
+pdflatex -no-shell-escape main.tex        # run three times in total; main.bbl is included with the sources
+pdflatex -no-shell-escape suplemento.tex  # supplement; suplemento.bbl is included
 ```
 
 ## Integrity
